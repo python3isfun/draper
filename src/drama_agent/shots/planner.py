@@ -12,7 +12,7 @@ from ..models.storyboard import Shot
 from ..pace import DEFAULT_PACE, planner_rules
 from .common import _names
 from .models import COVERAGE_MS, MIN_SUB_SHOT_MS, PLANNER_MAX_SUB_SHOTS, ShotPlan, SubShot
-from .plans import clip_ms, make_sub_shots, shot_lines
+from .plans import BREAK_SNAP_MS, clip_ms, make_sub_shots, sentence_breaks, shot_lines
 from .writer import shot_context
 
 # ---------------------------------------------------------------------------
@@ -52,8 +52,12 @@ storyboard's framing or notes ask to hold both people.
 - **A clip of {coverage_s:g} s or more in which two or more people on screen speak is 2 \
 to 4 sub-shots** (e.g. the two-shot for the first line, then a single of the person who answers), \
 unless the storyboard's framing or notes say to hold the two-shot.
-- **Never cut in the middle of a line.** Every cut falls between lines (or before the first \
-or after the last).
+- **Never cut in the middle of a sentence.** A cut falls between lines (or before the \
+first or after the last), or inside a line of two or more sentences exactly at one of its \
+`breaks_s`: there, cut to another size or angle of the speaker, or to an insert of what the \
+words are about with nobody in frame. Never to the listener: the words go on.
+- **A line that runs {long_line_s:g} s or more and has a break is cut at it.** One view \
+never holds a long speech; an insert under spoken words lasts one sentence at most.
 - **Each cut changes the view**: a different shot size, angle or subject. Two sub-shots \
 in a row never share a framing.
 - At most {max_sub} sub-shots. The first starts at 0; each later one at least {min_s:.0f} s \
@@ -106,11 +110,15 @@ def plan_instructions(pace: object = DEFAULT_PACE, cuts: int | None = None) -> s
         max_sub=max(PLANNER_MAX_SUB_SHOTS, cuts or 0),
         min_s=MIN_SUB_SHOT_MS / 1000,
         coverage_s=COVERAGE_MS / 1000,
+        long_line_s=LONG_LINE_S,
     )
     out = f"{PLAN_ROLE}\n\n{guide}\n\n{planner_rules(pace)}"
     if cuts is not None:
         out += f"\n\n## Cuts\n\n{cuts_rule(cuts)}"
     return out
+
+
+LONG_LINE_S = 4.0  # a line this long that has a sentence break is cut at it
 
 
 def cuts_rule(cuts: int) -> str:
@@ -175,7 +183,8 @@ def plan_context(pkg: ProductionPackage, shot: Shot, clip: int | None = None) ->
     ctx["clip_s"] = (clip or clip_ms(shot)) // 1000
     ctx["lines"] = [
         {"speaker": x["speaker"], "line": x["text"], "start_s": x["start_ms"] / 1000,
-         "end_s": x["end_ms"] / 1000}
+         "end_s": x["end_ms"] / 1000,
+         "breaks_s": [b / 1000 for b in sentence_breaks(x)]}
         for x in shot_lines(pkg, shot)
     ]  # fmt: skip
     return ctx
@@ -250,7 +259,10 @@ def planned_sub_shots(
     moved: list[int] = []  # the rows whose cut was moved to a line's end
     for k, p in enumerate(planned):
         start = 0 if k == 0 and p.start_s * 1000 < MIN_SUB_SHOT_MS else round(p.start_s * 1000)
-        if repair and k and (inside := [x for x in lines if x["start_ms"] < start < x["end_ms"]]):
+        if repair and k and any(abs(start - b) <= BREAK_SNAP_MS
+                                for x in lines for b in sentence_breaks(x)):  # fmt: skip
+            pass  # a cut between two sentences of a line stays where it is
+        elif repair and k and (inside := [x for x in lines if x["start_ms"] < start < x["end_ms"]]):
             start = max(x["end_ms"] for x in inside)
             if end - start < MIN_SUB_SHOT_MS:
                 continue

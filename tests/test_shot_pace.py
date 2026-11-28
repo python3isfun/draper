@@ -309,3 +309,28 @@ def test_a_replaced_pick_keeps_the_choices_made_from_the_old_one():
     # A cut that changed is read afresh, and so is one whose look is gone.
     assert carry_unchanged([fresh], old, {"sh_1:1": "changed"}, pool) == [fresh]
     assert carry_unchanged([fresh], old, {"sh_1:1": "same"}, pool[1:]) == [fresh]
+
+
+def test_a_line_is_cut_between_its_sentences_and_each_view_has_its_own():
+    from drama_agent.shots import plans
+    from drama_agent.shots.models import SubShot
+
+    line = {"dialogue_id": "d1", "speaker_id": "a", "speaker": "Ann", "part": "whole",
+            "text": "Look at the curves here. Soft, like paint.", "start_ms": 0, "end_ms": 8000}  # fmt: skip
+    assert plans.sentence_breaks(line) == [5000]
+    assert plans.sentence_breaks({**line, "text": "Look at the curves"}) == []
+
+    def sub(k, start, end, people):
+        return SubShot(index=k, start_ms=start, end_ms=end, framing=f"view {k}", action="x",
+                       people=people, placement=dict.fromkeys(people, "left"))  # fmt: skip
+
+    first, second = sub(1, 0, 4800, ["a"]), sub(2, 4800, 8000, [])
+    one = plans.sub_shot_lines([line], first)
+    two = plans.sub_shot_lines([line], second)
+    assert [x["text"] for x in one] == ["Look at the curves here."]
+    assert [x["text"] for x in two] == ["Soft, like paint."]
+    assert (two[0]["start_ms"], two[0]["end_ms"], two[0]["part"]) == (5000, 8000, "whole")
+    assert one[0]["where"] == "on screen" and two[0]["where"] == "voice"
+    # One view holds the whole line as before.
+    whole = plans.sub_shot_lines([line], sub(1, 0, 8000, ["a"]))
+    assert [x["text"] for x in whole] == [line["text"]]

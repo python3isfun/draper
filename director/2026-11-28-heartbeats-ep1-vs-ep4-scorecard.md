@@ -16,6 +16,9 @@ the script, and frames at one or two a second. Faces and continuity are judged b
 | `run_577cedaa0d8b` (27 Nov, first render) | 4.1 s | 55% | 16 | 6: one line twice, two passages of nonsense, three small | changes in most shots | shoe picked up four times; stray hand; card changes | -0.3 dB |
 | `run_64903545a792` (round 0: speech, bedroom, face prompt) | 3.9 s | 45% | 17 | 1: extra words after "Sorry about that" | steady in the bedroom, changes in the garage | stray hand; a half-second insert | -0.7 dB |
 | `run_fa0f8c73e6ce` (round 1: new work-outfit picture, garage keyframes) | 3.9 s | 34% | 17 | 1: the same | steady in the bedroom and the garage; rounder in the office | Ryder's hair slick in three shots, curly in the rest; Lila turns to camera with another face and bag at 127 s; the card is a sheet of paper | 0.0 dB |
+| `run_c1e5cc4aaa71` (round 2: 19 shots of 4 to 8 s, 42 planned views) | 2.5 s | 20% | 20 | 1: stray syllables after the first line; the rest match | steady in all three places; a little younger in one garage close-up (71 s) | four garage singles stand against a plain grey wall, the others against brick and cars; Derek's mouth moves without a line at about 30 s | -2.6 dB |
+| `run_d1e8ad3adb6c` (round 3: long lines cut between their sentences, 48 planned views) | 2.3 s | 9% | 24 | 0 heard; the last word ("Wow.") is breathed under the music and a transcript misses it | steady in all three places | three garage singles against the plain grey wall; Ryder's hair loose in one close-up (86 s), tied back in the rest | -2.7 dB |
+| `run_f38157e0d241` (round 4: the garage's entrance picture redrawn facing the entrance) | 2.3 s | 11% | 24 | 0 | steady in all three places | none in the garage's backgrounds; Ryder's hair loose in one close-up (86 s) | -2.6 dB |
 
 Not yet scored against the reference: the share of close singles (76% in the storyboard,
 69% in the reference) and words per line (7.0 against about 5).
@@ -46,23 +49,69 @@ Not yet scored against the reference: the share of close singles (76% in the sto
 - **Result:** Lila reads as one woman through the garage. The pace has not moved, as
   expected: nothing in this round touched the storyboard.
 
-### Round 2: pace (28 Nov, in progress)
+### Round 2: pace (28 Nov, commit `d63b4c1` plus the opening fade)
 
-- **Gap:** our median shot is 3.9 s against 1.5 s. Thirty of 34 clips hold one view.
-- **Change:** re-storyboard the episode as fewer shots of 4 to 8 s with the views named
-  inside each, so the cut planner cuts every 1.5 to 3 s. Two rules added to
+- **Gap:** our median shot was 3.9 s against 1.5 s. Thirty of 34 clips held one view.
+- **Change:** the episode re-storyboarded as 19 shots of 4 to 8 s with the views named
+  inside each, so the cut planner cuts inside every clip. Two rules added to
   `pace.COVERAGE_RULES` first: the speaker of a line is in the shot that carries it, and
   a prop is picked up once and put down once in a scene.
 - **First try, `rev_345676a2cbb6`: a copy.** It published with no shot changed. The
   model handed the 34 old shots back and the gate excused them, because coverage was
   only checked on shots a revision changed. Fixed: targeted shots are held to the rules,
   and the coverage check refuses a line cued in a shot its speaker isn't in.
-- **Second try, `rev_48ba01523930`:** asked again with the stricter gate.
+- **Second try, `rev_48ba01523930`:** 19 shots, 42 planned views. Rendered as
+  `run_0eb04560ea63`, re-assembled as `run_c1e5cc4aaa71`.
+- **Result:** median shot 3.9 s to 2.5 s, shots over 4 s 34% to 20%, cuts a minute 17 to
+  20. Every line is heard once and matches the script. Twenty of the 42 keyframes passed
+  their check; the rest were approved on the best draw and looked over by eye.
+- **What is still slow:** the eight views over 4 s (7.3, 5.2, 4.4, 6.6, 6.1, 8.0, 4.2 and
+  4.4 s). Each is one long line, or two lines of one speaker, held on one view: the cut
+  planner refuses a cut inside a line. The 8 s one is an insert of two hands under two
+  sentences.
+- **Also found:** the mix hit full scale in its first tenth of a second (the first clip
+  starts loud, before the limiter has closed). The first clip's sound now opens on a
+  short fade; the peak is -2.6 dB.
+- **Cost:** a 6 to 8 s clip takes about 3 minutes to render against 90 s for a 4 s one,
+  so the 19 clips took an hour, the same as the 34 short ones.
 
-## Open gaps, in the order they will be taken
+### Round 3: long lines (28 Nov)
 
-1. Pace (round 2).
-2. Ryder's hair between shots; Lila in the office.
-3. The end of a clip drifting (127 s): trim, or a shorter clip.
-4. Lines of 7 words on average against about 5: a script change, the owner's call.
-5. Render size (512x896 against 720x1280): time, not craft.
+- **Gap:** eight views over 4 s, each one long line held on one view.
+- **Change:** a line of two or more sentences may be cut between its sentences
+  (`plans.sentences`, `sentence_breaks`; the planner is given each line's `breaks_s` and
+  told to cut a line of 4 s or more there, to another size of the speaker or an insert,
+  never to the listener). Each view quotes its own sentence, exactly as two lines of one
+  speaker already did, so the video model needed no test. A cut inside a sentence is
+  still refused.
+- **Applied:** the seven shots holding a view over 4 s re-planned; six took the cut (the
+  8 s hands insert became a 4.3 s insert and a 3.7 s two-shot), one is a single sentence
+  of 7 s and stayed whole. 48 views, up from 42.
+- **Result:** median shot 2.5 s to 2.3 s, shots over 4 s 20% to 9%, cuts a minute 20 to
+  24, and no line lost or doubled. The four views still over 4 s are 7.3, 4.1, 4.2 and
+  4.0 s; only the first is felt.
+- **Cost:** every video prompt came up out of date after the change, so all 19 clips
+  rendered again (80 minutes), not the seven re-planned ones. Not yet traced.
+
+### Round 4: the garage's reverse angle (28 Nov)
+
+- **Gap:** three singles of Lila in the garage stood against a plain grey wall.
+- **Found:** not the pocket picture. The set's "customer entrance approach" picture was
+  described as facing the entrance but drawn facing the cars, like the wide view it was
+  edited from. A reverse angle on Lila had no picture of what is behind her, and the
+  keyframe invented a wall.
+- **Changed:** the area picture redrawn with a direction that names it the reverse angle
+  of the wide view (brick walls, concrete, the bright doorway); nine keyframes of three
+  shots redrawn by hand, since a run flags a replaced picture but does not redraw for
+  it; three clips rendered again.
+- **Result:** every garage single now stands in the same brick room. Pace unchanged.
+
+## Open gaps
+
+1. The script, the owner's call: the 7 s opening view is one sentence of 17 words, and
+   lines average 7 words against about 5. With the lines as written, about 2.3 s is the
+   floor; the reference's 1.5 s comes from short lines.
+2. Small: Ryder's hair in one close-up (86 s); a mouth moving without a line (about
+   28 s); the last word under the music.
+3. A run should redraw a keyframe whose set picture was replaced, or say that it won't.
+4. Render size (512x896 against 720x1280): time, not craft.

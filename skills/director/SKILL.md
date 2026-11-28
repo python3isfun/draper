@@ -142,9 +142,22 @@ so the next measurement says whether it worked.
 4. **Regenerate only what the change touches,** and look at stills before video: a
    keyframe sheet costs minutes, a render an hour. Render one take while iterating; two
    only for a cut that will be shown.
+   While a run renders, a watcher that releases `:clip` speech holds and logs them keeps
+   an hour's render from stopping on one clip; review every released clip afterwards.
 5. **Review the new cut with the review workflow above,** fill in the scorecard, and stop
    when a round moves nothing or the remaining gaps are the model's (resolution, motion
    quality), not the plan's.
+
+What the rounds on Heartbeats episode 1 moved, as a guide to what a round is worth
+(`director/2026-11-28-heartbeats-ep1-vs-ep4-scorecard.md`): speech laid in its speaker's
+shot took 6 wrong lines to 1; a redrawn outfit picture steadied a face through a scene;
+fewer, longer shots with views named inside took the median shot from 3.9 s to 2.5 s;
+cutting long lines between their sentences took shots over 4 s from 20% to 9%. What is
+left after that is the length of the sentences, which is the script's.
+
+A transcript can miss a breathed word under music and can repeat the last line it heard.
+Before calling a line lost or doubled, transcribe that clip on its own
+(`data/media/clips/<package>/<clip_id>.mp4`) or the last seconds with `--word_timestamps True`.
 
 Never copy the reference's lines, characters or scenes: the scorecard compares craft.
 
@@ -158,6 +171,8 @@ Read each scene's shots in order and check:
 - **Reactions:** does every turning line have a close-up of the person it lands on?
 - **Length:** at most one line per shot at a brisk pace; 1.5 to 3 s per shot; one hold
   for the turn, with its reason in `camera`.
+- **Reverse angles:** does the set have an area picture facing each way the dialogue is
+  covered? A single shot against a wall the wide never showed reads as another place.
 - **Wides:** is each wide or group frame doing a job (entrance, power picture,
   transition)?
 - **Props:** is each prop picked up once and put down once in the scene? A prop planted

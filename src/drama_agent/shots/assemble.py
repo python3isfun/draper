@@ -125,6 +125,7 @@ class MusicBed:
 
 OVER_PAD_S = 0.3  # kept around a line's words laid over the next shot's picture
 OVER_SHARE = 0.6  # a clip gives at most this share of its sound to the shots beside it
+FADE_IN_S = 0.08  # the mix opens on a short fade: a clip that starts loud gets past the limiter
 PEAK = 0.71  # the limiter's ceiling (about -3 dB): the AAC encoder overshoots it by up to 1 dB
 
 
@@ -200,6 +201,7 @@ def assemble(
         args += ["-i", str(bed.path)]
     filters, pictures, sounds = [], [], []
     at = 0.0  # where the clip's picture starts in the episode
+    opening = f",afade=t=in:st=0:d={FADE_IN_S}"  # on the first clip's sound
     for i, (info, (t0, t1), (head, tail)) in enumerate(zip(infos, trims, overlaps, strict=True)):
         if t1 - t0 - head - tail < 0.1:  # never a clip with no picture
             head = tail = 0.0
@@ -217,7 +219,7 @@ def assemble(
         else:
             src, cut = f"[{len(clips) + silent.index(i)}:a]", f"atrim=0:{t1 - a0:.3f}"
         filters.append(f"{src}{cut},asetpts=PTS-STARTPTS,aresample=48000,"
-                       f"aformat=channel_layouts=stereo,adelay={delay}|{delay}[a{i}]")  # fmt: skip
+                       f"aformat=channel_layouts=stereo{opening if i == 0 else ''},adelay={delay}|{delay}[a{i}]")  # fmt: skip
         pictures.append(f"[v{i}]")
         sounds.append(f"[a{i}]")
         at += v1 - v0

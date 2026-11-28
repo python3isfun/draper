@@ -229,18 +229,65 @@ def split_line(text: str, spans: list[int]) -> list[str]:
     return out
 
 
+BREAK_SNAP_MS = 400  # how near a sentence break a cut inside a line has to fall
+
+
+def sentences(x: dict[str, Any]) -> list[dict[str, Any]]:
+    """A line's sentences as lines of their own, each timed by its share of the line's
+    words (the line itself when it is one sentence). A cut may fall between two of them:
+    each view then quotes its own sentence, like two lines of one speaker."""
+    texts = [t for t in re.split(r"(?<=[.!?…])\s+", x["text"].strip()) if t]
+    if len(texts) < 2:
+        return [x]
+    words = [len(t.split()) for t in texts]
+    span, at, out = x["end_ms"] - x["start_ms"], x["start_ms"], []
+    for k, (text, n) in enumerate(zip(texts, words, strict=True)):
+        end = x["end_ms"] if k == len(texts) - 1 else at + round(span * n / sum(words))
+        out.append({**x, "text": text, "start_ms": at, "end_ms": end})
+        at = end
+    return out
+
+
+def sentence_breaks(x: dict[str, Any]) -> list[int]:
+    """Where a line's later sentences start (ms in the clip): where a cut may fall in it."""
+    return [p["start_ms"] for p in sentences(x)[1:]]
+
+
 def sub_shot_lines(lines: list[dict[str, Any]], sub: SubShot) -> list[dict[str, Any]]:
     """The lines spoken in a sub-shot (by their start), each saying whether its speaker is
-    on screen, off screen (and on which side) or a voice from outside the shot."""
+    on screen, off screen (and on which side) or a voice from outside the shot. A line cut
+    at a sentence break is spoken in parts: each sub-shot has the sentences whose middle
+    falls in it, as `text`, timed inside the sub-shot."""
     out = []
     for x in lines:
-        if not sub.start_ms <= x["start_ms"] < sub.end_ms:
-            continue
+        parts = sentences(x)
+        if len(parts) == 1:
+            if not sub.start_ms <= x["start_ms"] < sub.end_ms:
+                continue
+            mine = parts
+        else:
+            mine = [p for p in parts
+                    if sub.start_ms <= (p["start_ms"] + p["end_ms"]) // 2 < sub.end_ms]  # fmt: skip
+            if not mine:
+                continue
+        first, last = mine[0] is parts[0], mine[-1] is parts[-1]
+        whole = x.get("part", "whole")
+        opens = whole in ("middle", "end") and first  # mid-sentence as the clip opens
+        runs_on = whole in ("start", "middle") and last
+        part = {(False, False): "whole", (False, True): "start",
+                (True, True): "middle", (True, False): "end"}[opens, runs_on]  # fmt: skip
         who = x["speaker_id"]
         where = ("on screen" if who in sub.people
                  else f"off screen {sub.off_screen[who]}" if who in sub.off_screen
                  else "voice")  # fmt: skip
-        out.append({**x, "where": where})
+        out.append({
+            **x,
+            "text": " ".join(p["text"] for p in mine),
+            "part": part,
+            "start_ms": mine[0]["start_ms"] if first else max(mine[0]["start_ms"], sub.start_ms),
+            "end_ms": mine[-1]["end_ms"] if last else min(mine[-1]["end_ms"], sub.end_ms),
+            "where": where,
+        })  # fmt: skip
     return out
 
 
@@ -309,8 +356,8 @@ def check_plan(
     cuts: int | None = None,
 ) -> list[str]:
     """Where a sub-shot plan isn't a clean spec for video production (empty if it is):
-    the clip's length, every line wholly inside the clip and inside one sub-shot (no cut in
-    the middle of a line), each speaker on screen or placed off screen, every on-screen
+    the clip's length, every line wholly inside the clip and no cut in the middle of a
+    sentence (a line may be cut between its sentences, see `sentence_breaks`), each speaker on screen or placed off screen, every on-screen
     person (and only they) placed in the frame, each cut changing the framing, screen sides
     that hold across cuts (the 180-degree rule), every line spoken by someone of the shot
     with its speaker in frame or nobody in frame (H3 lip-syncs a quoted line to the face it
@@ -340,21 +387,27 @@ def check_plan(
         if x["end_ms"] > clip:
             out.append(f"{said} runs to {x['end_ms'] / 1000:g} s, past the clip's end at "
                        f"{clip / 1000:g} s")  # fmt: skip
-        if mid := [c for c in cut_at if x["start_ms"] < c < x["end_ms"]]:
+        breaks = sentence_breaks(x)
+        if mid := [c for c in cut_at if x["start_ms"] < c < x["end_ms"]
+                   and not any(abs(c - b) <= BREAK_SNAP_MS for b in breaks)]:  # fmt: skip
+            where = (" (it may be cut between its sentences, at "
+                     + " or ".join(f"{b / 1000:g} s" for b in breaks) + ")") if breaks else ""  # fmt: skip
             out.append(f"the cut at {mid[0] / 1000:g} s falls in the middle of {said} "
-                       f"({x['start_ms'] / 1000:g}-{x['end_ms'] / 1000:g} s)")  # fmt: skip
-        sub = next(s for s in subs if s.start_ms <= x["start_ms"] < s.end_ms)
+                       f"({x['start_ms'] / 1000:g}-{x['end_ms'] / 1000:g} s){where}")  # fmt: skip
         who = x["speaker_id"]
-        if who in in_shot and who not in sub.people and who not in sub.off_screen:
-            out.append(f"{x['speaker']} speaks in sub-shot {sub.index} but is neither on "
-                       "screen nor placed off screen")  # fmt: skip
-        if who in in_shot and who not in sub.people and sub.people:
-            seen = ", ".join(names.get(w, w) for w in sub.people)
-            out.append(f"{OFF_SCREEN_LINE}: {x['speaker']} speaks in sub-shot {sub.index} "
-                       f"while {seen} {'is' if len(sub.people) == 1 else 'are'} in frame; H3 "
-                       "lip-syncs a quoted line to the face it sees. Cut to the speaker before "
-                       "the line starts (a reaction goes between lines), or hold both in a "
-                       "two-shot")  # fmt: skip
+        for sub in subs:
+            if not sub_shot_lines([x], sub):
+                continue
+            if who in in_shot and who not in sub.people and who not in sub.off_screen:
+                out.append(f"{x['speaker']} speaks in sub-shot {sub.index} but is neither on "
+                           "screen nor placed off screen")  # fmt: skip
+            if who in in_shot and who not in sub.people and sub.people:
+                seen = ", ".join(names.get(w, w) for w in sub.people)
+                out.append(f"{OFF_SCREEN_LINE}: {x['speaker']} speaks in sub-shot {sub.index} "
+                           f"while {seen} {'is' if len(sub.people) == 1 else 'are'} in frame; H3 "
+                           "lip-syncs a quoted line to the face it sees. Cut to the speaker before "
+                           "the line starts (a reaction goes between lines), or hold both in a "
+                           "two-shot")  # fmt: skip
     on_screen_lines = [x for x in spoken if x["speaker_id"] in in_shot]
     if (
         len(subs) == 1
