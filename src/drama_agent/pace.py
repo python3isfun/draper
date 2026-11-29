@@ -95,6 +95,31 @@ COVERAGE_RULES = (
 )
 
 
+# Words a line of dialogue averages, and the most one sentence of it runs, by pace. A view
+# holds for as long as a sentence takes to say (about 2.5 words a second), and a cut can
+# fall only between sentences (shots/plans.py, `sentences`): short lines are what make
+# short shots.
+LINE_WORDS: dict[str, tuple[int, int]] = {"brisk": (6, 10), "measured": (8, 14),
+                                          "slow_burn": (10, 18)}  # fmt: skip
+
+
+def script_rules(pace: object) -> str:
+    """The script step's rules for dialogue at this pace."""
+    r = rule(pace)
+    avg, most = LINE_WORDS[as_pace(pace)]
+    return (
+        f"Pace: {r.label.lower()}. {r.feel}\n"
+        f"- Lines of dialogue average {avg} words or fewer across an episode, and no "
+        f"sentence in a line runs past {most} words. The camera cuts on the line and can "
+        "only cut a line between its sentences, so a long sentence is a long, still shot.\n"
+        "- A thought that needs more words is two short sentences, or is broken by the "
+        "other person: an answer, a one-word challenge, a look that the next line reacts "
+        "to. Keep the wit and the meaning; cut the lead-in (\"You know,\", \"I mean,\", "
+        "\"Well,\") before cutting the point.\n"
+        "- The turn of a scene is its shortest line: one to three words."
+    )
+
+
 def storyboard_rules(pace: object) -> str:
     """The storyboard step's pacing rules at this pace."""
     r = rule(pace)

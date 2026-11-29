@@ -334,3 +334,25 @@ def test_a_line_is_cut_between_its_sentences_and_each_view_has_its_own():
     # One view holds the whole line as before.
     whole = plans.sub_shot_lines([line], sub(1, 0, 8000, ["a"]))
     assert [x["text"] for x in whole] == [line["text"]]
+
+
+def test_the_script_is_asked_for_short_lines_at_a_brisk_pace():
+    from drama_agent import pace
+
+    brisk, slow = pace.script_rules("brisk"), pace.script_rules("slow burn")
+    assert "average 6 words or fewer" in brisk and "past 10 words" in brisk
+    assert "average 10 words or fewer" in slow
+    assert set(pace.LINE_WORDS) == set(pace.RULES)
+
+
+def test_a_long_sentence_may_be_cut_at_its_middle_comma():
+    from drama_agent.shots import plans
+
+    long = "You know, in the history of people, that phrase is never followed by good news?"
+    assert plans._clauses(long) == ["You know, in the history of people,",
+                                    "that phrase is never followed by good news?"]  # fmt: skip
+    assert plans._clauses("Fine, no talking.") == ["Fine, no talking."]
+    assert plans._clauses("One two three four five six seven eight nine ten eleven.") == [
+        "One two three four five six seven eight nine ten eleven."]
+    line = {"text": long, "start_ms": 0, "end_ms": 6000, "part": "whole"}
+    assert plans.sentence_breaks(line) == [2800]

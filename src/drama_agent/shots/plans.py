@@ -232,11 +232,31 @@ def split_line(text: str, spans: list[int]) -> list[str]:
 BREAK_SNAP_MS = 400  # how near a sentence break a cut inside a line has to fall
 
 
+CLAUSE_WORDS = 10  # a sentence longer than this may also be cut at a comma
+MIN_CLAUSE_WORDS = 4
+
+
+def _clauses(sentence: str) -> list[str]:
+    """A long sentence as two clauses, split at the comma nearest its middle (each side
+    at least MIN_CLAUSE_WORDS); a short one, or one with no such comma, whole."""
+    words = sentence.split()
+    if len(words) <= CLAUSE_WORDS:
+        return [sentence]
+    at = [k + 1 for k, w in enumerate(words[:-1]) if w.endswith((",", ";", ":", "—"))
+          and MIN_CLAUSE_WORDS <= k + 1 <= len(words) - MIN_CLAUSE_WORDS]  # fmt: skip
+    if not at:
+        return [sentence]
+    k = min(at, key=lambda n: abs(n - len(words) / 2))
+    return [" ".join(words[:k]), " ".join(words[k:])]
+
+
 def sentences(x: dict[str, Any]) -> list[dict[str, Any]]:
     """A line's sentences as lines of their own, each timed by its share of the line's
-    words (the line itself when it is one sentence). A cut may fall between two of them:
+    words (the line itself when it is one sentence). A sentence over CLAUSE_WORDS counts
+    as two at its middle comma. A cut may fall between two of them:
     each view then quotes its own sentence, like two lines of one speaker."""
-    texts = [t for t in re.split(r"(?<=[.!?…])\s+", x["text"].strip()) if t]
+    texts = [c for t in re.split(r"(?<=[.!?…])\s+", x["text"].strip()) if t
+             for c in _clauses(t)]  # fmt: skip
     if len(texts) < 2:
         return [x]
     words = [len(t.split()) for t in texts]

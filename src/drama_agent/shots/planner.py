@@ -10,6 +10,7 @@ from ..llm import GenerationRequest
 from ..models import ProductionPackage
 from ..models.storyboard import Shot
 from ..pace import DEFAULT_PACE, planner_rules
+from ..pace import rule as pace_rule
 from .common import _names
 from .models import COVERAGE_MS, MIN_SUB_SHOT_MS, PLANNER_MAX_SUB_SHOTS, ShotPlan, SubShot
 from .plans import BREAK_SNAP_MS, clip_ms, make_sub_shots, sentence_breaks, shot_lines
@@ -53,11 +54,13 @@ storyboard's framing or notes ask to hold both people.
 to 4 sub-shots** (e.g. the two-shot for the first line, then a single of the person who answers), \
 unless the storyboard's framing or notes say to hold the two-shot.
 - **Never cut in the middle of a sentence.** A cut falls between lines (or before the \
-first or after the last), or inside a line of two or more sentences exactly at one of its \
-`breaks_s`: there, cut to another size or angle of the speaker, or to an insert of what the \
-words are about with nobody in frame. Never to the listener: the words go on.
+first or after the last), or inside a line exactly at one of its `breaks_s` (between its \
+sentences, or at the comma of a long one): there, cut to another size or angle of the speaker, face in frame. Never to the \
+listener, and never to an insert of hands or a prop: the words go on, and the video model \
+speaks a sentence only on a face it sees (a sentence over an insert is dropped or lands in \
+the next person's mouth).
 - **A line that runs {long_line_s:g} s or more and has a break is cut at it.** One view \
-never holds a long speech; an insert under spoken words lasts one sentence at most.
+never holds a long speech.
 - **Each cut changes the view**: a different shot size, angle or subject. Two sub-shots \
 in a row never share a framing.
 - At most {max_sub} sub-shots. The first starts at 0; each later one at least {min_s:.0f} s \
@@ -110,15 +113,12 @@ def plan_instructions(pace: object = DEFAULT_PACE, cuts: int | None = None) -> s
         max_sub=max(PLANNER_MAX_SUB_SHOTS, cuts or 0),
         min_s=MIN_SUB_SHOT_MS / 1000,
         coverage_s=COVERAGE_MS / 1000,
-        long_line_s=LONG_LINE_S,
+        long_line_s=pace_rule(pace).setup_s[1],
     )
     out = f"{PLAN_ROLE}\n\n{guide}\n\n{planner_rules(pace)}"
     if cuts is not None:
         out += f"\n\n## Cuts\n\n{cuts_rule(cuts)}"
     return out
-
-
-LONG_LINE_S = 4.0  # a line this long that has a sentence break is cut at it
 
 
 def cuts_rule(cuts: int) -> str:

@@ -142,8 +142,9 @@ so the next measurement says whether it worked.
 4. **Regenerate only what the change touches,** and look at stills before video: a
    keyframe sheet costs minutes, a render an hour. Render one take while iterating; two
    only for a cut that will be shown.
-   While a run renders, a watcher that releases `:clip` speech holds and logs them keeps
-   an hour's render from stopping on one clip; review every released clip afterwards.
+   While a run renders, watch its holds. A `:clip` speech hold may be released once; a
+   release renders the clip again, and a watcher that releases every time will loop on a
+   view the check misreads (a kiss counted as speech cost 20 minutes here).
 5. **Review the new cut with the review workflow above,** fill in the scorecard, and stop
    when a round moves nothing or the remaining gaps are the model's (resolution, motion
    quality), not the plan's.
@@ -160,6 +161,41 @@ Before calling a line lost or doubled, transcribe that clip on its own
 (`data/media/clips/<package>/<clip_id>.mp4`) or the last seconds with `--word_timestamps True`.
 
 Never copy the reference's lines, characters or scenes: the scorecard compares craft.
+
+## Workflow: reaction cutaways (the listener inside a line)
+
+The benchmark plays its turns on the listener's face. A clip of ours can't cut to the
+listener while a line is spoken: the video model speaks the line on whichever face is in
+frame. So a reaction is rendered on its own, silent, and its picture is laid over the
+speaker's sound in the finished cut. On Heartbeats episode 1, five cutaways took the
+median shot from 2.1 s to 1.9 s and cuts a minute from 28 to 30.
+
+1. **Pick the lines.** A turning line whose effect is on the other person: a proposal, an
+   accusation, a compliment that lands. Five to ten in a two-minute episode.
+2. **Pick a keyframe** of the listener alone in that scene (the keyframe board's approved
+   singles), and their face picture.
+3. **Render the reaction:**
+   `uv run --env-file .env python skills/director/scripts/reaction_clip.py --keyframe ...`
+   (`--help` lists the rest). It redraws the keyframe with the mouth closed, then renders
+   4 s; with `--keep-mouth` it uses the keyframe as it is, which keeps the room exactly
+   (use it whenever the keyframe's mouth is already closed). About 3 minutes and one image and one clip of credit each. Without `--env-file
+   .env` the app's offline stand-ins answer, and the script refuses.
+4. **Look at every clip** two frames a second before using it. Half of them fail: the
+   mouth opens part-way through (use only the closed stretch, or render again with another
+   `--seed`), or the redrawn still moved the person or changed the room.
+5. **Place them.** Word times from `whisper --word_timestamps True`, cut points from
+   `measure.py`'s `shots.json`. A cutaway covers the second half of the line, 0.8 to
+   1.5 s, inside one shot and ending on that shot's own cut: never across a cut, never
+   back to the speaker for under a second, never straight into a shot of the same person
+   at the same size. One reaction angle may serve twice in a scene, from different seconds.
+   The reaction matches the shot it interrupts: the person on the same side of the frame,
+   looking the same way, hands and props where that shot has them.
+6. **Lay them:** `python skills/director/scripts/cutaways.py episode.mp4 cutaways.json
+   out.mp4`. The sound is copied untouched. Measure the result and look at the frames
+   either side of each cutaway.
+
+The app's assembly does not know these cutaways: lay them again after any re-assembly,
+and keep the clips and the JSON with the episode.
 
 ## Workflow: critique or plan a storyboard (before rendering)
 

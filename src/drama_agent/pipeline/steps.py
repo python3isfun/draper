@@ -32,7 +32,7 @@ from ..models import (
 from ..models.design_sheets import CastSheet, PropSheet, SetSheet
 from ..models.package import STAGE_GROUPS, StageName
 from ..pace import rule as pace_rule
-from ..pace import storyboard_rules
+from ..pace import script_rules, storyboard_rules
 from ..prompts import ORCHESTRATOR_PROMPT_VERSION
 from ..templates import (
     TEMPLATE_RULES_VERSION,
@@ -529,6 +529,9 @@ class ScriptStep(Step):
         "Everyone in an intimate or romantic scene is an adult: never write romantic or "
         "sexual content involving anyone under 18."
     )
+
+    def rules(self, request: JobRequest) -> str:
+        return script_rules(request.options.pace)
 
     def apply(self, state: PipelineState, output: ScriptOutput) -> None:
         state.episodes = output.episodes

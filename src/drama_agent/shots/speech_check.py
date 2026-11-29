@@ -51,7 +51,8 @@ only.
 For each cut, the people whose mouth is open or moving across its frames as if \
 speaking: lips parted differently from frame to frame, a jaw working, teeth or tongue \
 visible mid-word. A closed mouth, a smile, a held open mouth of surprise, eating or \
-drinking are not speaking. Name each speaking person by the `people` entry whose face \
+drinking, a breath, a sigh, a laugh, and lips parting as two people lean in to kiss are \
+not speaking. Name each speaking person by the `people` entry whose face \
 matches; a speaking person who matches none of them is "someone else".
 
 Return {"cuts": [{"sub_shot": K, "speaking": ["name", ...], "note": "..."}, ...], \

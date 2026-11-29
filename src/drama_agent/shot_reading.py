@@ -300,7 +300,10 @@ framing: the number of the area whose picture shows the background this framing 
 the framing is wider than one area (an establishing shot, a shot across the room), when it \
 is an insert that shows no background, or when no area fits: the set's wide view is used \
 then. Go by the framing's own words about the background and where people stand, not by \
-which area the scene mostly plays in.
+which area the scene mostly plays in. An area that shows a blank wall, a corner or a \
+hidden pocket is only for the moment its `used_for` names (someone alone there): a \
+person in the middle of a conversation stands in an area that shows the room, even when \
+the framing mentions that wall behind them.
 
 Describe visible things only. Return {"pictures": [{"image": "<Image 1>", "shows": "..."}], \
 "states": [{"shot_id": "...", "sub_shot": 1, "person": "<name>", "wearing": "...", "hair": \
@@ -356,7 +359,7 @@ def reading_context(
     people = sorted({c for s in shots for c in s.character_ids}, key=lambda c: names.get(c, c))
     scene: dict[str, Any] = {"place": names.get(shots[0].location_id, "") if shots else ""}
     if areas := set_areas(pkg, scene_id):
-        scene["areas"] = [{"area": i, "name": a.name, "shows": a.view}
+        scene["areas"] = [{"area": i, "name": a.name, "shows": a.view, "used_for": a.used_for}
                           for i, a in enumerate(areas, 1)]  # fmt: skip
     if sc is not None:
         scene |= {"int_ext": sc.int_ext, "time_of_day": sc.time_of_day}

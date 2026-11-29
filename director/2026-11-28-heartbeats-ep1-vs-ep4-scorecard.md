@@ -19,6 +19,13 @@ the script, and frames at one or two a second. Faces and continuity are judged b
 | `run_c1e5cc4aaa71` (round 2: 19 shots of 4 to 8 s, 42 planned views) | 2.5 s | 20% | 20 | 1: stray syllables after the first line; the rest match | steady in all three places; a little younger in one garage close-up (71 s) | four garage singles stand against a plain grey wall, the others against brick and cars; Derek's mouth moves without a line at about 30 s | -2.6 dB |
 | `run_d1e8ad3adb6c` (round 3: long lines cut between their sentences, 48 planned views) | 2.3 s | 9% | 24 | 0 heard; the last word ("Wow.") is breathed under the music and a transcript misses it | steady in all three places | three garage singles against the plain grey wall; Ryder's hair loose in one close-up (86 s), tied back in the rest | -2.7 dB |
 | `run_f38157e0d241` (round 4: the garage's entrance picture redrawn facing the entrance) | 2.3 s | 11% | 24 | 0 | steady in all three places | none in the garage's backgrounds; Ryder's hair loose in one close-up (86 s) | -2.6 dB |
+| `run_29ce0725180a` (round 5: lines over 3 s cut between their sentences, 53 planned views) | 2.2 s | 8% | 27 | 0 | steady in all three places | none seen on the shot sheet | -2.4 dB |
+| `run_2d1fe8831541` (round 6: a long sentence cut at its comma, 55 planned views) | 2.2 s | 6% | 27 | 0 lost; an unscripted "Thank you" in a silent view at 114 s | steady in all three places | none in the backgrounds; one garage clip plays its three planned views as one 6 s shot | -2.7 dB |
+| `run_a7c620bcde74` (round 6 with a second take of two garage clips) | 2.1 s | 6% | 28 | 0 | steady in all three places | none seen | -2.6 dB |
+| `cutaways_on_run_a7c620bcde74.mp4` (round 7: six reaction cutaways laid over that cut) | 1.8 s | 5% | 31 | 0 (the sound is that cut's, untouched) | steady | none seen in the frames around each cutaway | -2.6 dB |
+
+Loudness, measured on the round 7 cut with `ffmpeg -af ebur128`: -13.5 LUFS integrated
+against the reference's -12.7, range 7.4 LU against 6.2. Close enough to leave.
 
 Not yet scored against the reference: the share of close singles (76% in the storyboard,
 69% in the reference) and words per line (7.0 against about 5).
@@ -106,12 +113,86 @@ Not yet scored against the reference: the share of close singles (76% in the sto
   it; three clips rendered again.
 - **Result:** every garage single now stands in the same brick room. Pace unchanged.
 
+### Round 5: every long line, and what a cut may go to (28 Nov)
+
+- **Found:** the script's sentences average 4.4 words, as short as the reference's
+  lines; it is the lines that are long (7.0 words), because many are two or three
+  sentences. So the pace is in the cut plan, not the script.
+- **Changed:** a multi-sentence line is cut at a break once it runs past the pace's
+  longest view (3 s at brisk; it was a flat 4 s). Four more shots re-planned, 48 views to
+  53. For stories still to be written, the script step now asks for lines of 6 words or
+  fewer on average at a brisk pace (`pace.script_rules`).
+- **First render, `run_0fbd80f13892`: a line lost.** The planner cut "You tell dad
+  jokes, but dirty." to an insert of a hand and a shoe. The video model speaks a
+  sentence only on a face it sees: the sentence went unspoken and its last words landed
+  on the next speaker. The planner rule now sends a cut at a sentence break to another
+  size or angle of the speaker, face in frame, never to an insert.
+- **Also found:** the speech check read lips parting for a kiss as speech, five takes in
+  a row, and a released hold renders again without a limit. The check's guide now
+  excludes a kiss, a breath, a sigh and a laugh.
+- **Result, `run_29ce0725180a`:** median shot 2.3 s to 2.2 s, shots over 4 s 11% to 8%,
+  cuts a minute 24 to 27, every line heard once.
+
+### Round 6: the long sentence, and the wall again (28 Nov)
+
+- **Gap:** the 7 s opening view, one sentence of 17 words.
+- **Changed:** a sentence over 10 words may be cut at the comma nearest its middle
+  (`plans._clauses`), each view quoting its clause on the speaker's face. The opening
+  view became 3.0 s and 4.0 s; a garage line split the same way.
+- **First render, `run_4969c2385ee0`:** median 2.1 s, 6% over 4 s, 28 cuts a minute, the
+  longest view 4.3 s. Both split sentences are spoken whole, with a pause of half a
+  second to a second across the cut. But re-planning the garage shot re-read its scene,
+  and the reading put Lila's three singles back in front of the blank pocket wall.
+- **Fixed:** the reading is told that an area showing a blank wall, a corner or a pocket
+  is only for the moment its `used_for` names, and is given each area's `used_for`.
+- **Second render, `run_2d1fe8831541`:** the singles stand in the brick room. Its numbers
+  are a little behind the first (2.2 s, 27 cuts a minute, longest 6.1 s) because one
+  garage clip played its three planned views as one shot: a take's luck, not the plan.
+  Two takes and a pick would settle it.
+- **Second take of two clips, `run_a7c620bcde74`:** one more take of the clip that
+  ignored its cuts came back with all three views (7 minutes, not a second take of the
+  whole episode): median 2.1 s, 28 cuts a minute, longest view 4.6 s. The "Thank you"
+  was not in any clip: the transcript of the full cut invented it under the music.
+
+### Round 7: reaction cutaways (28 Nov, through the skill's scripts, not the app)
+
+- **Gap:** the reference cuts to the listener inside a line; a clip of ours can't, because
+  the video model speaks the line on whichever face is in frame.
+- **Changed:** two scripts in the director skill. `reaction_clip.py` redraws an approved
+  keyframe of the listener with the mouth closed and renders a silent 4 s clip from it and
+  the face picture; `cutaways.py` lays such pictures over an episode's sound from a list.
+- **Made:** eight reaction clips (two in a first try by hand), about 3 minutes each. Four
+  are good: Derek's smile fading, Lila caught out at her desk, Ryder's amused half-smile,
+  Lila's closed-lip smile in the garage. Four are not: in three the mouth opens part-way
+  through although the still's is closed (one usable for its first second only), and in
+  one the redrawn still moved Lila from the window to the bed.
+- **Placed:** five cutaways of 1.2 to 1.3 s on the second half of a turning line, each
+  inside one shot and ending on that shot's own cut (11 s, 46 s, 58 s, 74 s, 88 s). The
+  desk reaction is used twice, from different seconds of the clip.
+- **Result:** with six, median shot 2.1 s to 1.8 s, cuts a minute 28 to 31, shots over
+  4 s 6% to 5%: under the 2.0 s target, against the reference's 1.5 s and 32.
+- **A sixth, and one refused:** Lila's eye-roll at the window under "Good thing I'm your
+  boss" (27 s), from her keyframe as it was (its mouth was already closed, so nothing was
+  redrawn and the room stayed). A seventh in the garage was taken out: the shot it cut
+  into has Lila on the right with her hand on the car, and the reaction has her on the
+  left holding her bag. A reaction has to match the side and the hands of the shot it
+  interrupts.
+- **Not done:** this cut is a file made beside the episode renders. The app's own
+  assembly knows nothing of it: a re-assembly drops the cutaways until they are laid
+  again.
+
 ## Open gaps
 
-1. The script, the owner's call: the 7 s opening view is one sentence of 17 words, and
-   lines average 7 words against about 5. With the lines as written, about 2.3 s is the
-   floor; the reference's 1.5 s comes from short lines.
-2. Small: Ryder's hair in one close-up (86 s); a mouth moving without a line (about
-   28 s); the last word under the music.
-3. A run should redraw a keyframe whose set picture was replaced, or say that it won't.
-4. Render size (512x896 against 720x1280): time, not craft.
+1. Cutaways live outside the app (round 7). To keep them through a re-assembly they
+   need a place in the plan and in `shots/assemble.py`: the owner's call.
+2. A clip that ignores its planned cuts, and a word invented in a silent view: render two
+   takes for a cut that will be shown, and pick.
+3. Small: "car" slurred at 74 s in every take (heard as "cancher", "cacken", "to share",
+   "Ganon" in four takes). Not the delivery note: a take with "plainly and clearly" in
+   place of "dry emphasis on the final word" slurred it too. The model's, as far as tried. (Ryder's hair, listed earlier, was
+   checked on a sheet of all 14 of her garage keyframes: curly and tied back in each.)
+4. A run should redraw a keyframe whose set picture was replaced, or say that it won't;
+   a re-plan re-reads its scene and can change backgrounds nobody touched.
+5. Render size: fast renders are 512x896, full size is 768x1344 (the reference is
+   720x1280). One 4 s clip at full size took 7 min 35 s against 2 min 8 s: about four
+   hours for the episode. The owner's call.
