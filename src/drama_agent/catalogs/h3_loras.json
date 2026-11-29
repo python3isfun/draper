@@ -1,0 +1,2750 @@
+{
+ "fetched_at": "2026-11-29T23:05:06Z",
+ "items": [
+  {
+   "id": "hf:lightx2v/Minimax-h3-Turbo",
+   "source": "huggingface",
+   "name": "Minimax-h3-Turbo",
+   "author": "lightx2v",
+   "url": "https://huggingface.co/lightx2v/Minimax-h3-Turbo",
+   "base": "video",
+   "kind": "speed",
+   "tasks": [
+    "ref2va",
+    "fl2va"
+   ],
+   "downloads": 6110610,
+   "downloads_month": 1843400,
+   "likes": 1256,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "video-generation",
+    "audio-video-generation",
+    "distillation",
+    "lightx2v"
+   ],
+   "triggers": [],
+   "files": [
+    "minimax_h3_fl2v_turbo_4step_v0.1.safetensors",
+    "minimax_h3_fl2v_turbo_4step_v1.0_768p_bf16.safetensors",
+    "minimax_h3_fl2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+    "minimax_h3_fl2v_turbo_4step_v1.1_768p_bf16.safetensors",
+    "minimax_h3_fl2v_turbo_4step_v1.1_768p_comfyui_bf16.safetensors",
+    "minimax_h3_fl2v_turbo_4step_v1.1_768p_fp8.safetensors",
+    "minimax_h3_fl2v_turbo_4step_v1.2_768p_bf16.safetensors",
+    "minimax_h3_fl2v_turbo_4step_v1.2_768p_comfyui_bf16.safetensors",
+    "minimax_h3_fl2v_turbo_4step_v1.3_768p_bf16.safetensors",
+    "minimax_h3_fl2v_turbo_4step_v1.3_768p_comfyui_bf16.safetensors",
+    "minimax_h3_fl2v_turbo_8step_v1.0_768p_bf16.safetensors",
+    "minimax_h3_fl2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
+    "minimax_h3_fl2v_turbo_8step_v1.0_bf16.safetensors",
+    "minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors",
+    "minimax_h3_fl2v_turbo_8step_v1.1_768p_bf16.safetensors",
+    "minimax_h3_fl2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors",
+    "minimax_h3_fl2v_turbo_8step_v1.2_768p_bf16.safetensors",
+    "minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16.safetensors",
+    "minimax_h3_ref2v_turbo_4step_v0.1_bf16.safetensors",
+    "minimax_h3_ref2v_turbo_4step_v0.1_comfyui_bf16.safetensors",
+    "minimax_h3_ref2v_turbo_4step_v1.0_768p_bf16.safetensors",
+    "minimax_h3_ref2v_turbo_4step_v1.0_768p_comfyui_bf16.safetensors",
+    "minimax_h3_ref2v_turbo_8step_v1.0_768p_bf16.safetensors",
+    "minimax_h3_ref2v_turbo_8step_v1.0_768p_comfyui_bf16.safetensors",
+    "minimax_h3_ref2v_turbo_8step_v1.1_768p_bf16.safetensors",
+    "minimax_h3_ref2v_turbo_8step_v1.1_768p_comfyui_bf16.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-24"
+  },
+  {
+   "id": "hf:Efficient-Large-Model/Open-H3-Regenerate-2K",
+   "source": "huggingface",
+   "name": "Open-H3-Regenerate-2K",
+   "author": "Efficient-Large-Model",
+   "url": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K",
+   "base": "video",
+   "kind": "tool",
+   "tasks": [],
+   "downloads": 3403281,
+   "downloads_month": 3216685,
+   "likes": 262,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "diffusers",
+    "safetensors",
+    "video-refinement",
+    "sol-engine",
+    "video-to-video"
+   ],
+   "triggers": [],
+   "files": [
+    "base_model/audio_vae/diffusion_pytorch_model.safetensors",
+    "base_model/text_encoder/model-00001-of-00014.safetensors",
+    "base_model/text_encoder/model-00002-of-00014.safetensors",
+    "base_model/text_encoder/model-00003-of-00014.safetensors",
+    "base_model/text_encoder/model-00004-of-00014.safetensors",
+    "base_model/text_encoder/model-00005-of-00014.safetensors",
+    "base_model/text_encoder/model-00006-of-00014.safetensors",
+    "base_model/text_encoder/model-00007-of-00014.safetensors",
+    "base_model/text_encoder/model-00008-of-00014.safetensors",
+    "base_model/text_encoder/model-00009-of-00014.safetensors",
+    "base_model/text_encoder/model-00010-of-00014.safetensors",
+    "base_model/text_encoder/model-00011-of-00014.safetensors",
+    "base_model/text_encoder/model-00012-of-00014.safetensors",
+    "base_model/text_encoder/model-00013-of-00014.safetensors",
+    "base_model/text_encoder/model-00014-of-00014.safetensors",
+    "base_model/transformer/diffusion_pytorch_model-00001-of-00014.safetensors",
+    "base_model/transformer/diffusion_pytorch_model-00002-of-00014.safetensors",
+    "base_model/transformer/diffusion_pytorch_model-00003-of-00014.safetensors",
+    "base_model/transformer/diffusion_pytorch_model-00004-of-00014.safetensors",
+    "base_model/transformer/diffusion_pytorch_model-00005-of-00014.safetensors",
+    "base_model/transformer/diffusion_pytorch_model-00006-of-00014.safetensors",
+    "base_model/transformer/diffusion_pytorch_model-00007-of-00014.safetensors",
+    "base_model/transformer/diffusion_pytorch_model-00008-of-00014.safetensors",
+    "base_model/transformer/diffusion_pytorch_model-00009-of-00014.safetensors",
+    "base_model/transformer/diffusion_pytorch_model-00010-of-00014.safetensors",
+    "base_model/transformer/diffusion_pytorch_model-00011-of-00014.safetensors",
+    "base_model/transformer/diffusion_pytorch_model-00012-of-00014.safetensors",
+    "base_model/transformer/diffusion_pytorch_model-00013-of-00014.safetensors",
+    "base_model/transformer/diffusion_pytorch_model-00014-of-00014.safetensors",
+    "base_model/vae/diffusion_pytorch_model-00001-of-00003.safetensors",
+    "base_model/vae/diffusion_pytorch_model-00002-of-00003.safetensors",
+    "base_model/vae/diffusion_pytorch_model-00003-of-00003.safetensors",
+    "latent_upsampler/minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
+    "lora/open_h3_regenerate_2k_lora.safetensors",
+    "lora/sharp_curve_branches.safetensors",
+    "vae_fast/fast_h3_vae_noncausal_24l.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-02"
+  },
+  {
+   "id": "hf:larryvrh/MiniMax-H3-Turbo-Lora",
+   "source": "huggingface",
+   "name": "MiniMax-H3-Turbo-Lora",
+   "author": "larryvrh",
+   "url": "https://huggingface.co/larryvrh/MiniMax-H3-Turbo-Lora",
+   "base": "video",
+   "kind": "speed",
+   "tasks": [
+    "t2va"
+   ],
+   "downloads": 1292263,
+   "downloads_month": 193153,
+   "likes": 1293,
+   "license": "apache-2.0",
+   "tags": [
+    "minimax-h3",
+    "text-to-video",
+    "text-to-audio",
+    "audio-video",
+    "comfyui"
+   ],
+   "triggers": [],
+   "files": [
+    "minimax_h3_turbo_4step.safetensors",
+    "minimax_h3_turbo_4step_ckpt500.safetensors",
+    "minimax_h3_turbo_4step_ckpt850.safetensors",
+    "minimax_h3_turbo_4step_ema.safetensors",
+    "minimax_h3_turbo_4step_ema_ckpt500.safetensors",
+    "minimax_h3_turbo_4step_ema_ckpt850.safetensors",
+    "minimax_h3_turbo_v4_step600.safetensors",
+    "minimax_h3_turbo_v4_step600_ema.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-08-08"
+  },
+  {
+   "id": "hf:Alissonerdx/Minimax-H3-ComfyUI",
+   "source": "huggingface",
+   "name": "Minimax-H3-ComfyUI",
+   "author": "Alissonerdx",
+   "url": "https://huggingface.co/Alissonerdx/Minimax-H3-ComfyUI",
+   "base": "video",
+   "kind": "other",
+   "tasks": [
+    "ref2va"
+   ],
+   "downloads": 610365,
+   "downloads_month": 328675,
+   "likes": 699,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "video",
+    "comfyui",
+    "minimax-h3-image"
+   ],
+   "triggers": [],
+   "files": [
+    "experiments/h3_upscaler_sharpness_2000steps_v0.1_fp32.safetensors",
+    "latent_upscaler/h3_upscaler_lms_v0.1.safetensors",
+    "latent_upscaler/h3_upscaler_lms_v0.1_fp32.safetensors",
+    "loras/base_loras_ignore/minimax_h3_motion_transfer_tara_v1.0_ref2va.safetensors",
+    "loras/base_loras_ignore/minimax_h3_motion_transfer_v1.0_ref2va.safetensors",
+    "loras/experiments/viggle/viggle_remake_edit_fro098.safetensors",
+    "loras/experiments/viggle/viggle_remake_swap_fro098.safetensors",
+    "loras/minimax_h3_character_swap_v1.0_preprocessor_map_fro099.safetensors",
+    "loras/minimax_h3_character_swap_v1.0_ref2va_r64_gl.safetensors",
+    "loras/minimax_h3_character_swap_v1.1_ref2va_fro.safetensors",
+    "loras/minimax_h3_head_swap_v1.0_r32.safetensors",
+    "loras/minimax_h3_image_character_swap_multiple_by_color_fro_v0.1.safetensors",
+    "loras/minimax_h3_image_character_swap_multiple_by_color_fro_v0.1_alternative.safetensors",
+    "loras/minimax_h3_live_wallpaper_v1.0_ref2va_r32.safetensors",
+    "loras/minimax_h3_live_wallpaper_v1.0_ref2va_r64.safetensors",
+    "loras/minimax_h3_lms_v1.0_r64.safetensors",
+    "loras/minimax_h3_motion_transfer_ffp_v1.0_ref2va.safetensors",
+    "loras/minimax_h3_motion_transfer_tara_v1.0_ref2va.safetensors",
+    "loras/minimax_h3_motion_transfer_v1.0_ref2va.safetensors",
+    "loras/minimax_h3_style_transfer_v1.0_r64.safetensors",
+    "loras/minimax_h3_vfx_edit_v1.0_r128.safetensors",
+    "loras/minimax_h3_vfx_edit_v1.0_r128_ffp.safetensors",
+    "loras/solarrenderer/solarrenderer_4step_comfy.safetensors",
+    "loras/solarrenderer/solarrenderer_4step_comfy_fro_dyn99.safetensors",
+    "loras/solarrenderer/solarrenderer_control_comfy.safetensors",
+    "loras/solarrenderer/solarrenderer_control_comfy_fro_dyn99.safetensors",
+    "vae_approx/taeh3.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-16"
+  },
+  {
+   "id": "hf:Viggle/Viggle-Remake",
+   "source": "huggingface",
+   "name": "Viggle-Remake",
+   "author": "Viggle",
+   "url": "https://huggingface.co/Viggle/Viggle-Remake",
+   "base": "video",
+   "kind": "character",
+   "tasks": [],
+   "downloads": 377785,
+   "downloads_month": 377781,
+   "likes": 541,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "gguf",
+    "video-editing",
+    "character-replacement",
+    "video-to-video"
+   ],
+   "triggers": [],
+   "files": [
+    "comfyui/viggle_remake_edit_comfyui.safetensors",
+    "comfyui/viggle_remake_swap_comfyui.safetensors",
+    "int8/viggle_remake_edit_pruned_int8_convrot.safetensors",
+    "int8/viggle_remake_swap_pruned_int8_convrot.safetensors",
+    "lora/edit/pytorch_lora_weights.safetensors",
+    "lora/swap/pytorch_lora_weights.safetensors",
+    "lora_lowrank/edit-r128/pytorch_lora_weights.safetensors",
+    "lora_lowrank/edit-r64/pytorch_lora_weights.safetensors",
+    "lora_lowrank/swap-r128/pytorch_lora_weights.safetensors",
+    "lora_lowrank/swap-r64/pytorch_lora_weights.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-07"
+  },
+  {
+   "id": "hf:fal/MiniMax-H3-Realism-People-LoRA",
+   "source": "huggingface",
+   "name": "MiniMax-H3-Realism-People-LoRA",
+   "author": "fal",
+   "url": "https://huggingface.co/fal/MiniMax-H3-Realism-People-LoRA",
+   "base": "video",
+   "kind": "look",
+   "tasks": [
+    "ref2va",
+    "fl2va",
+    "t2va"
+   ],
+   "downloads": 367657,
+   "downloads_month": 143616,
+   "likes": 583,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "safetensors",
+    "minimax",
+    "h3",
+    "video",
+    "text-to-video",
+    "video-generation",
+    "realism"
+   ],
+   "triggers": [],
+   "files": [
+    "h3-realism-people-t2v-i2v-r2v.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-08-12"
+  },
+  {
+   "id": "hf:Pika-Labs/Pika-H3-Flex",
+   "source": "huggingface",
+   "name": "Pika-H3-Flex",
+   "author": "Pika-Labs",
+   "url": "https://huggingface.co/Pika-Labs/Pika-H3-Flex",
+   "base": "video",
+   "kind": "other",
+   "tasks": [
+    "ref2va",
+    "fl2va"
+   ],
+   "downloads": 217075,
+   "downloads_month": 203271,
+   "likes": 722,
+   "license": "other",
+   "tags": [
+    "pika-h3-flex",
+    "diffusers",
+    "safetensors",
+    "video-generation",
+    "audio-video-generation",
+    "image-to-video"
+   ],
+   "triggers": [],
+   "files": [
+    "audio_vae/diffusion_pytorch_model.safetensors",
+    "comfy/loras/pika_h3_flex_fl2va_comfy_bf16.safetensors",
+    "comfy/loras/pika_h3_flex_ref2va_comfy_bf16.safetensors",
+    "fl2va/adapter.safetensors",
+    "ref2va/adapter.safetensors",
+    "text_encoder/model-00001-of-00002.safetensors",
+    "text_encoder/model-00002-of-00002.safetensors",
+    "transformer/diffusion_pytorch_model-00001-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00002-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00003-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00004-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00005-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00006-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00007-of-00007.safetensors",
+    "transformer_ref/diffusion_pytorch_model-00001-of-00007.safetensors",
+    "transformer_ref/diffusion_pytorch_model-00002-of-00007.safetensors",
+    "transformer_ref/diffusion_pytorch_model-00003-of-00007.safetensors",
+    "transformer_ref/diffusion_pytorch_model-00004-of-00007.safetensors",
+    "transformer_ref/diffusion_pytorch_model-00005-of-00007.safetensors",
+    "transformer_ref/diffusion_pytorch_model-00006-of-00007.safetensors",
+    "transformer_ref/diffusion_pytorch_model-00007-of-00007.safetensors",
+    "vae/diffusion_pytorch_model-00001-of-00002.safetensors",
+    "vae/diffusion_pytorch_model-00002-of-00002.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-07"
+  },
+  {
+   "id": "hf:ZhengmingYu/DMAD",
+   "source": "huggingface",
+   "name": "DMAD",
+   "author": "ZhengmingYu",
+   "url": "https://huggingface.co/ZhengmingYu/DMAD",
+   "base": "video",
+   "kind": "speed",
+   "tasks": [
+    "t2va"
+   ],
+   "downloads": 184332,
+   "downloads_month": 86778,
+   "likes": 207,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "diffusers",
+    "text-to-audio-video",
+    "audio-video-generation",
+    "distillation",
+    "text-to-video"
+   ],
+   "triggers": [],
+   "files": [
+    "minimax_h3/dmad_minimax_h3_4step_full_critic.safetensors",
+    "minimax_h3/dmad_minimax_h3_4step_full_critic_comfyui.safetensors",
+    "minimax_h3/dmad_minimax_h3_4step_lora_critic.safetensors",
+    "minimax_h3/dmad_minimax_h3_4step_lora_critic_comfyui.safetensors",
+    "minimax_h3/dmad_minimax_h3_8step_full_critic.safetensors",
+    "minimax_h3/dmad_minimax_h3_8step_full_critic_comfyui.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-10-30"
+  },
+  {
+   "id": "hf:Efficient-Large-Model/Open-H3-Regenerate-2K-IC",
+   "source": "huggingface",
+   "name": "Open-H3-Regenerate-2K-IC",
+   "author": "Efficient-Large-Model",
+   "url": "https://huggingface.co/Efficient-Large-Model/Open-H3-Regenerate-2K-IC",
+   "base": "video",
+   "kind": "tool",
+   "tasks": [],
+   "downloads": 167783,
+   "downloads_month": 167783,
+   "likes": 86,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "diffusers",
+    "safetensors",
+    "video-refinement",
+    "video-super-resolution",
+    "sol-engine",
+    "video-to-video"
+   ],
+   "triggers": [],
+   "files": [
+    "assets/silence_audio_124f.safetensors",
+    "base_model/text_encoder/model-00001-of-00014.safetensors",
+    "base_model/text_encoder/model-00002-of-00014.safetensors",
+    "base_model/text_encoder/model-00003-of-00014.safetensors",
+    "base_model/text_encoder/model-00004-of-00014.safetensors",
+    "base_model/text_encoder/model-00005-of-00014.safetensors",
+    "base_model/text_encoder/model-00006-of-00014.safetensors",
+    "base_model/text_encoder/model-00007-of-00014.safetensors",
+    "base_model/text_encoder/model-00008-of-00014.safetensors",
+    "base_model/text_encoder/model-00009-of-00014.safetensors",
+    "base_model/text_encoder/model-00010-of-00014.safetensors",
+    "base_model/text_encoder/model-00011-of-00014.safetensors",
+    "base_model/text_encoder/model-00012-of-00014.safetensors",
+    "base_model/text_encoder/model-00013-of-00014.safetensors",
+    "base_model/text_encoder/model-00014-of-00014.safetensors",
+    "base_model/transformer_ref/diffusion_pytorch_model-00001-of-00014.safetensors",
+    "base_model/transformer_ref/diffusion_pytorch_model-00002-of-00014.safetensors",
+    "base_model/transformer_ref/diffusion_pytorch_model-00003-of-00014.safetensors",
+    "base_model/transformer_ref/diffusion_pytorch_model-00004-of-00014.safetensors",
+    "base_model/transformer_ref/diffusion_pytorch_model-00005-of-00014.safetensors",
+    "base_model/transformer_ref/diffusion_pytorch_model-00006-of-00014.safetensors",
+    "base_model/transformer_ref/diffusion_pytorch_model-00007-of-00014.safetensors",
+    "base_model/transformer_ref/diffusion_pytorch_model-00008-of-00014.safetensors",
+    "base_model/transformer_ref/diffusion_pytorch_model-00009-of-00014.safetensors",
+    "base_model/transformer_ref/diffusion_pytorch_model-00010-of-00014.safetensors",
+    "base_model/transformer_ref/diffusion_pytorch_model-00011-of-00014.safetensors",
+    "base_model/transformer_ref/diffusion_pytorch_model-00012-of-00014.safetensors",
+    "base_model/transformer_ref/diffusion_pytorch_model-00013-of-00014.safetensors",
+    "base_model/transformer_ref/diffusion_pytorch_model-00014-of-00014.safetensors",
+    "base_model/vae/diffusion_pytorch_model-00001-of-00003.safetensors",
+    "base_model/vae/diffusion_pytorch_model-00002-of-00003.safetensors",
+    "base_model/vae/diffusion_pytorch_model-00003-of-00003.safetensors",
+    "latent_upsampler/minimax_h3_latent_upscaler_3d_conv_v1_bf16.safetensors",
+    "lora/minimax_h3_hyperflow_8step_v1.0.safetensors",
+    "lora/minimax_h3_lms_v1.0_r64.safetensors",
+    "lora/open_h3_regenerate_2k_ic_lora.safetensors",
+    "vae_fast/fast_h3_vae_v2_24l.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-09"
+  },
+  {
+   "id": "hf:CZMartin22/TaoMate-H3-3step-ComfyUI",
+   "source": "huggingface",
+   "name": "TaoMate-H3-3step-ComfyUI",
+   "author": "CZMartin22",
+   "url": "https://huggingface.co/CZMartin22/TaoMate-H3-3step-ComfyUI",
+   "base": "video",
+   "kind": "speed",
+   "tasks": [
+    "fl2va",
+    "t2va"
+   ],
+   "downloads": 77938,
+   "downloads_month": 19294,
+   "likes": 42,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "text-to-video",
+    "image-to-video",
+    "audio-video",
+    "comfyui",
+    "3-step",
+    "distilled"
+   ],
+   "triggers": [],
+   "files": [
+    "TaoMate-H3-3step-ComfyUI.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-09-13"
+  },
+  {
+   "id": "hf:pablodawson/MiniMax-H3-360-Orbit-LoRA",
+   "source": "huggingface",
+   "name": "MiniMax-H3-360-Orbit-LoRA",
+   "author": "pablodawson",
+   "url": "https://huggingface.co/pablodawson/MiniMax-H3-360-Orbit-LoRA",
+   "base": "video",
+   "kind": "camera",
+   "tasks": [
+    "fl2va",
+    "t2va"
+   ],
+   "downloads": 66585,
+   "downloads_month": 23888,
+   "likes": 623,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "image-to-video",
+    "first-last-frame",
+    "flf2v",
+    "camera-control",
+    "orbit",
+    "360",
+    "3d-consistency"
+   ],
+   "triggers": [],
+   "files": [
+    "minimax_h3_flf2v_lora_v1.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-09-27"
+  },
+  {
+   "id": "civitai:2837571",
+   "source": "civitai",
+   "name": "Minimax H3 Turbo LoRas",
+   "author": "tsolful",
+   "url": "https://civitai.com/models/2837571",
+   "base": "video",
+   "kind": "speed",
+   "tasks": [],
+   "downloads": 62563,
+   "downloads_month": null,
+   "likes": 1425,
+   "license": "see listing",
+   "tags": [
+    "base model",
+    "turbo",
+    "h3",
+    "minimax h3"
+   ],
+   "triggers": [],
+   "files": [
+    "minimax_h3_turbo_v4_step600_pruned_comfyui.safetensors",
+    "minimax_h3_turbo_v4_step600_ema_pruned_comfyui.safetensors",
+    "minimax_h3_turbo_4step_ckpt850_pruned_comfyui.safetensors",
+    "minimax_h3_turbo_4step_ema_ckpt500_pruned_comfyui.safetensors",
+    "minimax_h3_turbo_4step_ema_ckpt850_pruned_comfyui.safetensors",
+    "minimax_h3_turbo_4step_ckpt500_pruned_comfyui.safetensors",
+    "minimax_h3_turbo_4step_comfy_pruned.safetensors",
+    "MiniMax_H3.json"
+   ],
+   "size_mb": 592,
+   "updated": "2026-08-06"
+  },
+  {
+   "id": "hf:prithivMLmods/MiniMax-H3-Facial-Realism-CloseUp",
+   "source": "huggingface",
+   "name": "MiniMax-H3-Facial-Realism-CloseUp",
+   "author": "prithivMLmods",
+   "url": "https://huggingface.co/prithivMLmods/MiniMax-H3-Facial-Realism-CloseUp",
+   "base": "video",
+   "kind": "look",
+   "tasks": [
+    "t2va"
+   ],
+   "downloads": 59337,
+   "downloads_month": 36006,
+   "likes": 93,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "face-realism",
+    "safetensors",
+    "minimax",
+    "h3",
+    "video",
+    "text-to-video",
+    "video-generation"
+   ],
+   "triggers": [],
+   "files": [
+    "minimax-h3-facial-realism-closeup-cp2000.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-08-31"
+  },
+  {
+   "id": "hf:Jojocodex/wushu-action-v7-minimax-h3-fl2va-ref2va-lora",
+   "source": "huggingface",
+   "name": "wushu-action-v7-minimax-h3-fl2va-ref2va-lora",
+   "author": "Jojocodex",
+   "url": "https://huggingface.co/Jojocodex/wushu-action-v7-minimax-h3-fl2va-ref2va-lora",
+   "base": "video",
+   "kind": "motion",
+   "tasks": [
+    "ref2va",
+    "fl2va",
+    "t2va"
+   ],
+   "downloads": 56862,
+   "downloads_month": 17556,
+   "likes": 93,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "text-to-video",
+    "image-to-video",
+    "wushu",
+    "martial-arts",
+    "action"
+   ],
+   "triggers": [],
+   "files": [
+    "wushu_action_v7_fl2va_aitoolkit_adaln_full-int8convrot_bf16te_1000step.safetensors",
+    "wushu_action_v7_fl2va_aitoolkit_adaln_full-int8convrot_bf16te_2000step.safetensors",
+    "wushu_h3_r2v_v7_2000.safetensors",
+    "wushu_h3_v8_2000step.safetensors",
+    "wushu_h3_v8_5000step.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-10-05"
+  },
+  {
+   "id": "hf:Robert1212star/TaoMate-H3-3Step-ComfyUI",
+   "source": "huggingface",
+   "name": "TaoMate-H3-3Step-ComfyUI",
+   "author": "Robert1212star",
+   "url": "https://huggingface.co/Robert1212star/TaoMate-H3-3Step-ComfyUI",
+   "base": "video",
+   "kind": "speed",
+   "tasks": [
+    "fl2va"
+   ],
+   "downloads": 51805,
+   "downloads_month": 11484,
+   "likes": 72,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "taomate-h3",
+    "taomate-h3-fl2va",
+    "comfyui",
+    "safetensors",
+    "video",
+    "audio-video",
+    "image-to-video"
+   ],
+   "triggers": [],
+   "files": [
+    "TaoMate-H3-FL2VA-3Step-ComfyUI-BF16.safetensors",
+    "taomate_h3_3step_comfy.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-10-15"
+  },
+  {
+   "id": "hf:akhaliq/minimax-h3-image-pdmd-2step",
+   "source": "huggingface",
+   "name": "minimax-h3-image-pdmd-2step",
+   "author": "akhaliq",
+   "url": "https://huggingface.co/akhaliq/minimax-h3-image-pdmd-2step",
+   "base": "image",
+   "kind": "speed",
+   "tasks": [
+    "image"
+   ],
+   "downloads": 48712,
+   "downloads_month": 48712,
+   "likes": 72,
+   "license": "apache-2.0",
+   "tags": [
+    "diffusers",
+    "safetensors",
+    "text-to-image",
+    "image-generation",
+    "few-step",
+    "distilled",
+    "2-step",
+    "pdmd"
+   ],
+   "triggers": [],
+   "files": [
+    "lora_model_0.safetensors",
+    "minimax_h3_image_pdmd_2step_bf16.safetensors",
+    "minimax_h3_pdmd_2nfe_comfyui.safetensors",
+    "transformer/diffusion_pytorch_model-00001-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00002-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00003-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00004-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00005-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00006-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00007-of-00007.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-11"
+  },
+  {
+   "id": "hf:FastVideo/FastVideo-FastH3-4-step-Preview-v1-LoRA",
+   "source": "huggingface",
+   "name": "FastVideo-FastH3-4-step-Preview-v1-LoRA",
+   "author": "FastVideo",
+   "url": "https://huggingface.co/FastVideo/FastVideo-FastH3-4-step-Preview-v1-LoRA",
+   "base": "video",
+   "kind": "speed",
+   "tasks": [],
+   "downloads": 48255,
+   "downloads_month": 8379,
+   "likes": 23,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "safetensors",
+    "video-generation",
+    "text-to-audio-video",
+    "distillation",
+    "dmd2",
+    "few-step",
+    "fastvideo"
+   ],
+   "triggers": [],
+   "files": [
+    "dense-datafree/adapter_model.safetensors",
+    "vsa-datafree/adapter_model.safetensors",
+    "vsa-synthetic-step1300/adapter_model.safetensors",
+    "vsa-synthetic-step1900/adapter_model.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-09-04"
+  },
+  {
+   "id": "hf:drbaph/Hyperflow-Comfyui",
+   "source": "huggingface",
+   "name": "Hyperflow-Comfyui",
+   "author": "drbaph",
+   "url": "https://huggingface.co/drbaph/Hyperflow-Comfyui",
+   "base": "video",
+   "kind": "speed",
+   "tasks": [
+    "fl2va",
+    "t2va"
+   ],
+   "downloads": 43043,
+   "downloads_month": 14357,
+   "likes": 49,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "hyperflow-h3",
+    "video-generation",
+    "audio-video-generation",
+    "text-to-video",
+    "image-to-video",
+    "image-text-to-video",
+    "text-to-audio-video"
+   ],
+   "triggers": [],
+   "files": [
+    "custom_node_hyperflow_8step_v1.0_comfyui.safetensors",
+    "custom_node_hyperflow_8step_v1.0_comfyui_pruned.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-09-19"
+  },
+  {
+   "id": "hf:rzgar/minimax-h3_fl2v_8Step_motion_enhancer",
+   "source": "huggingface",
+   "name": "minimax-h3_fl2v_8Step_motion_enhancer",
+   "author": "rzgar",
+   "url": "https://huggingface.co/rzgar/minimax-h3_fl2v_8Step_motion_enhancer",
+   "base": "video",
+   "kind": "tool",
+   "tasks": [
+    "fl2va",
+    "t2va"
+   ],
+   "downloads": 36069,
+   "downloads_month": 6628,
+   "likes": 64,
+   "license": "apache-2.0",
+   "tags": [
+    "diffusion-single-file",
+    "text-to-video",
+    "image-to-video",
+    "image-text-to-video",
+    "video-to-video",
+    "text-to-audio-video",
+    "image-to-audio-video",
+    "image-text-to-audio-video"
+   ],
+   "triggers": [],
+   "files": [
+    "minimax-h3_fl2v_4Step_motion_enhancer.safetensors",
+    "minimax-h3_fl2v_8Step_motion_enhancer.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "hf:t8star/Minimax-H3-Image-Exp-Comfy",
+   "source": "huggingface",
+   "name": "Minimax-H3-Image-Exp-Comfy",
+   "author": "t8star",
+   "url": "https://huggingface.co/t8star/Minimax-H3-Image-Exp-Comfy",
+   "base": "image",
+   "kind": "other",
+   "tasks": [
+    "image"
+   ],
+   "downloads": 34559,
+   "downloads_month": 34559,
+   "likes": 15,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "comfyui",
+    "image-generation",
+    "image-editing",
+    "experimental",
+    "text-to-image",
+    "zh",
+    "en"
+   ],
+   "triggers": [],
+   "files": [
+    "custom_nodes/h3_image_single_head/mean_head.safetensors",
+    "diffusion_models/minimax_h3_image_full_bf16_comfy_qkvfix-T8.safetensors",
+    "experimental/heads/fitted_single_head_v1.safetensors",
+    "experimental/heads/reflow_single_head_v1.safetensors",
+    "experimental/heads/scaled_single_head_v1.safetensors",
+    "experimental/history/DIAGNOSTIC_FAILED_GATE_clean_balanced_rank16.safetensors",
+    "experimental/history/EXPERIMENTAL_skin_geometry_rank16_v3.safetensors",
+    "experimental/history/experimental_clean_attention_attention_mlp_rank16_20261115.safetensors",
+    "experimental/history/experimental_clean_attention_mlp_only_rank16_20261115.safetensors",
+    "experimental/history/experimental_clean_guidance_paired_control_rank16_20261115.safetensors",
+    "experimental/history/experimental_clean_guidance_paired_preserve_rank16_20261115.safetensors",
+    "experimental/history/experimental_clean_tail_coarse_rank16_v2.safetensors",
+    "experimental/history/experimental_clean_tail_rank16_v1.safetensors",
+    "experimental/history/experimental_full50_clean_rank16_20261115.safetensors",
+    "experimental/history/full50_attention_only_rank16.safetensors",
+    "experimental/history/full50_mlp_only_rank16.safetensors",
+    "experimental/history/research20_b49_visual_shift_mlp_common_rank2_v1.safetensors",
+    "experimental/history/research20_b49_visual_shift_mlp_common_v1.safetensors",
+    "experimental/history/research20_b49_visual_shift_mlp_difference_v1.safetensors",
+    "experimental/pai_diagnostic/pai_fl2va_video_trunk_image_diagnostic.safetensors",
+    "experimental/pai_diagnostic/pai_ref2va_video_trunk_image_diagnostic.safetensors",
+    "experimental/rejected/REJECTED_edit_preservation_mlp100_rank16_DIAGNOSTIC_ONLY.safetensors",
+    "experimental/third_party/circlestone_minimax_h3_image_training_adapter.safetensors",
+    "experimental/third_party/fizgig_minimax_h3_image_training_adapter.safetensors",
+    "loras/experimental_direct_mlp100_rank16-T8.safetensors",
+    "text_encoders/qwen3vl_32b_minimax_h3_int8_convrot.safetensors",
+    "vae/minimax_h3_image_vae_fp16.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-21"
+  },
+  {
+   "id": "hf:JOKER141/H3-Fight-Flow-Fight-Interaction-LoRA",
+   "source": "huggingface",
+   "name": "H3-Fight-Flow-Fight-Interaction-LoRA",
+   "author": "JOKER141",
+   "url": "https://huggingface.co/JOKER141/H3-Fight-Flow-Fight-Interaction-LoRA",
+   "base": "video",
+   "kind": "motion",
+   "tasks": [],
+   "downloads": 34468,
+   "downloads_month": 27760,
+   "likes": 32,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "video-generation",
+    "weapon-combat",
+    "action",
+    "motion",
+    "en"
+   ],
+   "triggers": [],
+   "files": [
+    "H3_Fight_Flow_V1.safetensors",
+    "H3_Fight_Flow_V2.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-12"
+  },
+  {
+   "id": "hf:lightx2v/Minimax-H3-Turbo-Fusion",
+   "source": "huggingface",
+   "name": "Minimax-H3-Turbo-Fusion",
+   "author": "lightx2v",
+   "url": "https://huggingface.co/lightx2v/Minimax-H3-Turbo-Fusion",
+   "base": "video",
+   "kind": "speed",
+   "tasks": [
+    "ref2va"
+   ],
+   "downloads": 27730,
+   "downloads_month": 27730,
+   "likes": 174,
+   "license": "other",
+   "tags": [
+    "diffusion-single-file",
+    "MiniMax-H3",
+    "video-generation",
+    "audio-video-generation",
+    "comfyui"
+   ],
+   "triggers": [],
+   "files": [
+    "minimax_h3_ref2v_turbo_fusion_4step_v1.0.safetensors",
+    "minimax_h3_ref2v_turbo_fusion_4step_v1.0_comfyui.safetensors",
+    "minimax_h3_ref2v_turbo_fusion_4step_v1.0_lite_r32.safetensors",
+    "minimax_h3_ref2v_turbo_fusion_4step_v1.0_lite_r32_comfyui.safetensors",
+    "minimax_h3_ref2v_turbo_fusion_8step_v1.0.safetensors",
+    "minimax_h3_ref2v_turbo_fusion_8step_v1.0_comfyui.safetensors",
+    "minimax_h3_ref2v_turbo_fusion_8step_v1.0_lite_r32.safetensors",
+    "minimax_h3_ref2v_turbo_fusion_8step_v1.0_lite_r32_comfyui.safetensors",
+    "pruned/minimax_h3_ref2v_turbo_fusion_4step_v1.0_lite_r32_pruned_comfyui.safetensors",
+    "pruned/minimax_h3_ref2v_turbo_fusion_4step_v1.0_pruned_comfyui.safetensors",
+    "pruned/minimax_h3_ref2v_turbo_fusion_8step_v1.0_lite_r32_pruned_comfyui.safetensors",
+    "pruned/minimax_h3_ref2v_turbo_fusion_8step_v1.0_pruned_comfyui.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-24"
+  },
+  {
+   "id": "hf:VideoRebirthAI/hyperflow",
+   "source": "huggingface",
+   "name": "hyperflow",
+   "author": "VideoRebirthAI",
+   "url": "https://huggingface.co/VideoRebirthAI/hyperflow",
+   "base": "video",
+   "kind": "speed",
+   "tasks": [
+    "fl2va",
+    "t2va"
+   ],
+   "downloads": 27182,
+   "downloads_month": 14079,
+   "likes": 165,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "hyperflow-h3",
+    "video-generation",
+    "audio-video-generation",
+    "text-to-video",
+    "image-to-video",
+    "image-text-to-video",
+    "text-to-audio-video"
+   ],
+   "triggers": [],
+   "files": [
+    "minimax_h3_hyperflow_8step_v1.0.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-09-19"
+  },
+  {
+   "id": "hf:pdmd2026/pdmd_4NFE_lora",
+   "source": "huggingface",
+   "name": "pdmd_4NFE_lora",
+   "author": "pdmd2026",
+   "url": "https://huggingface.co/pdmd2026/pdmd_4NFE_lora",
+   "base": "video",
+   "kind": "speed",
+   "tasks": [
+    "t2va"
+   ],
+   "downloads": 26434,
+   "downloads_month": 15802,
+   "likes": 30,
+   "license": "apache-2.0",
+   "tags": [
+    "diffusers",
+    "video-generation",
+    "distillation",
+    "distribution-matching-distillation",
+    "pdmd",
+    "text-to-video"
+   ],
+   "triggers": [],
+   "files": [
+    "lora_model_0.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-10-04"
+  },
+  {
+   "id": "hf:taobao-content-ai/MiniMax-H3-PTD-RefAsymOPD-LoRAs",
+   "source": "huggingface",
+   "name": "MiniMax-H3-PTD-RefAsymOPD-LoRAs",
+   "author": "taobao-content-ai",
+   "url": "https://huggingface.co/taobao-content-ai/MiniMax-H3-PTD-RefAsymOPD-LoRAs",
+   "base": "video",
+   "kind": "speed",
+   "tasks": [
+    "ref2va",
+    "fl2va"
+   ],
+   "downloads": 25732,
+   "downloads_month": 19780,
+   "likes": 30,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "video-generation",
+    "audio-generation",
+    "distillation",
+    "image-to-video"
+   ],
+   "triggers": [],
+   "files": [
+    "MiniMax-H3-Ref2VA-PTD-RefAsymOPD-6Step.safetensors",
+    "MiniMax-H3-Ref2VA-PTD-RefAsymOPD-8Step.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-10-26"
+  },
+  {
+   "id": "hf:multimodalart/MiniMax-H3-Pruned",
+   "source": "huggingface",
+   "name": "MiniMax-H3-Pruned",
+   "author": "multimodalart",
+   "url": "https://huggingface.co/multimodalart/MiniMax-H3-Pruned",
+   "base": "video",
+   "kind": "other",
+   "tasks": [
+    "fl2va",
+    "t2va"
+   ],
+   "downloads": 23136,
+   "downloads_month": 16044,
+   "likes": 5,
+   "license": "other",
+   "tags": [
+    "diffusers",
+    "safetensors",
+    "text-to-video",
+    "image-to-video",
+    "image-text-to-video",
+    "text-to-audio-video",
+    "image-to-audio-video",
+    "reference-to-audio-video"
+   ],
+   "triggers": [],
+   "files": [
+    "text_encoder/model-00001-of-00012.safetensors",
+    "text_encoder/model-00002-of-00012.safetensors",
+    "text_encoder/model-00003-of-00012.safetensors",
+    "text_encoder/model-00004-of-00012.safetensors",
+    "text_encoder/model-00005-of-00012.safetensors",
+    "text_encoder/model-00006-of-00012.safetensors",
+    "text_encoder/model-00007-of-00012.safetensors",
+    "text_encoder/model-00008-of-00012.safetensors",
+    "text_encoder/model-00009-of-00012.safetensors",
+    "text_encoder/model-00010-of-00012.safetensors",
+    "text_encoder/model-00011-of-00012.safetensors",
+    "text_encoder/model-00012-of-00012.safetensors",
+    "transformer/adaln_affine.safetensors",
+    "transformer/diffusion_pytorch_model-00001-of-00014.safetensors",
+    "transformer/diffusion_pytorch_model-00002-of-00014.safetensors",
+    "transformer/diffusion_pytorch_model-00003-of-00014.safetensors",
+    "transformer/diffusion_pytorch_model-00004-of-00014.safetensors",
+    "transformer/diffusion_pytorch_model-00005-of-00014.safetensors",
+    "transformer/diffusion_pytorch_model-00006-of-00014.safetensors",
+    "transformer/diffusion_pytorch_model-00007-of-00014.safetensors",
+    "transformer/diffusion_pytorch_model-00008-of-00014.safetensors",
+    "transformer/diffusion_pytorch_model-00009-of-00014.safetensors",
+    "transformer/diffusion_pytorch_model-00010-of-00014.safetensors",
+    "transformer/diffusion_pytorch_model-00011-of-00014.safetensors",
+    "transformer/diffusion_pytorch_model-00012-of-00014.safetensors",
+    "transformer/diffusion_pytorch_model-00013-of-00014.safetensors",
+    "transformer/diffusion_pytorch_model-00014-of-00014.safetensors",
+    "transformer_ref/adaln_affine.safetensors",
+    "transformer_ref/diffusion_pytorch_model-00001-of-00014.safetensors",
+    "transformer_ref/diffusion_pytorch_model-00002-of-00014.safetensors",
+    "transformer_ref/diffusion_pytorch_model-00003-of-00014.safetensors",
+    "transformer_ref/diffusion_pytorch_model-00004-of-00014.safetensors",
+    "transformer_ref/diffusion_pytorch_model-00005-of-00014.safetensors",
+    "transformer_ref/diffusion_pytorch_model-00006-of-00014.safetensors",
+    "transformer_ref/diffusion_pytorch_model-00007-of-00014.safetensors",
+    "transformer_ref/diffusion_pytorch_model-00008-of-00014.safetensors",
+    "transformer_ref/diffusion_pytorch_model-00009-of-00014.safetensors",
+    "transformer_ref/diffusion_pytorch_model-00010-of-00014.safetensors",
+    "transformer_ref/diffusion_pytorch_model-00011-of-00014.safetensors",
+    "transformer_ref/diffusion_pytorch_model-00012-of-00014.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-08-15"
+  },
+  {
+   "id": "civitai:2734359",
+   "source": "civitai",
+   "name": "Better Human Motion H3/LTX 2.5",
+   "author": "AdaptiveVision",
+   "url": "https://civitai.com/models/2734359",
+   "base": "video",
+   "kind": "motion",
+   "tasks": [
+    "fl2va",
+    "t2va"
+   ],
+   "downloads": 20891,
+   "downloads_month": null,
+   "likes": 804,
+   "license": "see listing",
+   "tags": [
+    "concept",
+    "i2v",
+    "t2v",
+    "lora",
+    "minimax",
+    "h3",
+    "ltx"
+   ],
+   "triggers": [],
+   "files": [
+    "mvmt_h3_lora_v1_500.safetensors"
+   ],
+   "size_mb": 296,
+   "updated": "2026-08-22"
+  },
+  {
+   "id": "hf:taobao-content-ai/MiniMax-H3-PTD-LoRAs",
+   "source": "huggingface",
+   "name": "MiniMax-H3-PTD-LoRAs",
+   "author": "taobao-content-ai",
+   "url": "https://huggingface.co/taobao-content-ai/MiniMax-H3-PTD-LoRAs",
+   "base": "video",
+   "kind": "speed",
+   "tasks": [
+    "ref2va",
+    "fl2va"
+   ],
+   "downloads": 20725,
+   "downloads_month": 12411,
+   "likes": 51,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "video-generation",
+    "audio-generation",
+    "distillation",
+    "image-to-video"
+   ],
+   "triggers": [],
+   "files": [
+    "MiniMax-H3-Ref2VA-PTD-4Step.safetensors",
+    "MiniMax-H3-Ref2VA-PTD-8Step.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-10-25"
+  },
+  {
+   "id": "hf:MATLOWAI/MiniMax-H3-Motion-Adapter",
+   "source": "huggingface",
+   "name": "MiniMax-H3-Motion-Adapter",
+   "author": "MATLOWAI",
+   "url": "https://huggingface.co/MATLOWAI/MiniMax-H3-Motion-Adapter",
+   "base": "video",
+   "kind": "motion",
+   "tasks": [
+    "fl2va"
+   ],
+   "downloads": 19031,
+   "downloads_month": 5661,
+   "likes": 50,
+   "license": "mit",
+   "tags": [
+    "diffusers",
+    "minimax-h3",
+    "video",
+    "comfyui",
+    "motion",
+    "image-to-video"
+   ],
+   "triggers": [],
+   "files": [
+    "minimax_h3_motion_adapter_pilot_r16.safetensors",
+    "temporal_expansion/minimax_h3_temporal_expansion_step025_r16.safetensors",
+    "temporal_expansion/minimax_h3_temporal_expansion_step050_r16.safetensors",
+    "temporal_expansion/minimax_h3_temporal_expansion_step075_r16.safetensors",
+    "temporal_expansion/minimax_h3_temporal_expansion_step100_r16.safetensors",
+    "temporal_expansion/minimax_h3_temporal_expansion_step125_r16.safetensors",
+    "temporal_expansion/minimax_h3_temporal_expansion_step150_r16.safetensors",
+    "temporal_expansion/minimax_h3_temporal_expansion_step175_r16.safetensors",
+    "temporal_expansion/minimax_h3_temporal_expansion_step200_r16.safetensors",
+    "temporal_expansion/minimax_h3_temporal_expansion_step225_r16.safetensors",
+    "temporal_expansion/minimax_h3_temporal_expansion_step250_r16.safetensors",
+    "temporal_expansion/minimax_h3_temporal_expansion_step275_r16.safetensors",
+    "temporal_expansion/minimax_h3_temporal_expansion_step300_r16.safetensors",
+    "temporal_expansion/minimax_h3_temporal_expansion_step325_r16.safetensors",
+    "temporal_expansion/minimax_h3_temporal_expansion_step350_r16.safetensors",
+    "temporal_expansion/minimax_h3_temporal_expansion_step375_r16.safetensors",
+    "temporal_expansion/minimax_h3_temporal_expansion_warm100_r16.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-09-22"
+  },
+  {
+   "id": "hf:sandpies/Wuli-MiniMax-H3-Turbo-ComfyUI",
+   "source": "huggingface",
+   "name": "Wuli-MiniMax-H3-Turbo-ComfyUI",
+   "author": "sandpies",
+   "url": "https://huggingface.co/sandpies/Wuli-MiniMax-H3-Turbo-ComfyUI",
+   "base": "video",
+   "kind": "speed",
+   "tasks": [
+    "ref2va"
+   ],
+   "downloads": 18979,
+   "downloads_month": 6198,
+   "likes": 11,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "comfyui",
+    "text-to-audio-video",
+    "image-to-audio-video",
+    "step-distillation",
+    "turbo",
+    "int8"
+   ],
+   "triggers": [],
+   "files": [
+    "4step/wuli_h3_turbo_4step_v1_full_fl2varel_comfyui.safetensors",
+    "4step/wuli_h3_turbo_4step_v1_heads_abs.safetensors",
+    "4step/wuli_h3_turbo_4step_v1_heads_set.safetensors",
+    "4step/wuli_h3_turbo_4step_v1_heads_widen.safetensors",
+    "4step/wuli_h3_turbo_4step_v1_pddbank_fl2varel.safetensors",
+    "4step/wuli_h3_turbo_4step_v1_pddbank_singularityv13rel.safetensors",
+    "4step/wuli_h3_turbo_4step_v1_singlehead_mean_fl2varel.safetensors",
+    "4step/wuli_h3_turbo_4step_v1_singlehead_mean_singularityv13rel.safetensors",
+    "4step/wuli_h3_turbo_4step_v1_trunk_comfyui_bf16.safetensors",
+    "8step-hybrid/wuli_h3_turbo_8step_v1_F2_flbase_ref2va-b25-49-full_gatedwuli_flashgen050_int8_convrot_hq.safetensors",
+    "8step-hybrid/wuli_h3_turbo_8step_v1_flbase_refadaln_b25-49_flashgen050_int8_convrot_hq.safetensors",
+    "8step-hybrid/wuli_h3_turbo_8step_v1_flbase_refadaln_b25-49_flashgen050_realism_int8_convrot_hq.safetensors",
+    "8step-ref2va-unlocked-flashgen-realism/wuli_h3_turbo_8step_v1_ref2va_unlocked_flashgen050_realism_comfyui_int8_convrot_hq.safetensors",
+    "8step-ref2va-unlocked/wuli_h3_turbo_8step_v1_ref2va_unlocked_comfyui_int8_convrot.safetensors",
+    "8step-ref2va-unlocked/wuli_h3_turbo_8step_v1_ref2va_unlocked_comfyui_int8_convrot_hq.safetensors",
+    "8step-ref2va/wuli_h3_turbo_8step_v1_ref2va_comfyui_bf16.safetensors",
+    "8step-ref2va/wuli_h3_turbo_8step_v1_ref2va_comfyui_int8_convrot.safetensors",
+    "8step-unlocked-flashgen/wuli_h3_turbo_8step_v1_unlocked_flashgen050_comfyui_int8_convrot_hq.safetensors",
+    "8step-unlocked/wuli_h3_turbo_8step_v1_unlocked_comfyui_int8_convrot.safetensors",
+    "8step-unlocked/wuli_h3_turbo_8step_v1_unlocked_comfyui_int8_convrot_hq.safetensors",
+    "8step/wuli_h3_turbo_8step_v1_comfyui_bf16.safetensors",
+    "8step/wuli_h3_turbo_8step_v1_comfyui_int8_convrot.safetensors",
+    "8step/wuli_h3_turbo_8step_v1_lora_r256_comfyui.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-10-15"
+  },
+  {
+   "id": "hf:Cseti/MiniMax-H3_Ref2VA-LoRA-CrossView-Warp_v1",
+   "source": "huggingface",
+   "name": "MiniMax-H3_Ref2VA-LoRA-CrossView-Warp_v1",
+   "author": "Cseti",
+   "url": "https://huggingface.co/Cseti/MiniMax-H3_Ref2VA-LoRA-CrossView-Warp_v1",
+   "base": "video",
+   "kind": "camera",
+   "tasks": [
+    "ref2va"
+   ],
+   "downloads": 17546,
+   "downloads_month": 10747,
+   "likes": 105,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "video-generation",
+    "ref2va",
+    "novel-view-synthesis",
+    "camera-viewpoint",
+    "re-camera",
+    "depth-warp",
+    "moge"
+   ],
+   "triggers": [],
+   "files": [
+    "MiniMax-H3_Ref2VA-LoRA-CrossView-Warp_v1_3500.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-09-20"
+  },
+  {
+   "id": "hf:Nebsh/Seedreamstyle-H3-6K",
+   "source": "huggingface",
+   "name": "Seedreamstyle-H3-6K",
+   "author": "Nebsh",
+   "url": "https://huggingface.co/Nebsh/Seedreamstyle-H3-6K",
+   "base": "image",
+   "kind": "look",
+   "tasks": [
+    "image"
+   ],
+   "downloads": 16807,
+   "downloads_month": 16807,
+   "likes": 214,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "comfyui",
+    "photography",
+    "cinematic",
+    "safetensors",
+    "text-to-image",
+    "en"
+   ],
+   "triggers": [],
+   "files": [
+    "Seedreamstyle_H3_Resume_6K.safetensors",
+    "checkpoints/Seedreamstyle_H3_2K.safetensors",
+    "checkpoints/Seedreamstyle_H3_step0002500.safetensors",
+    "checkpoints/Seedreamstyle_H3_step0003000.safetensors",
+    "checkpoints/Seedreamstyle_H3_step0003500.safetensors",
+    "checkpoints/Seedreamstyle_H3_step0004000.safetensors",
+    "checkpoints/Seedreamstyle_H3_step0004500.safetensors",
+    "checkpoints/Seedreamstyle_H3_step0005000.safetensors",
+    "checkpoints/Seedreamstyle_H3_step0005500.safetensors",
+    "checkpoints/Seedreamstyle_H3_step0006000.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-20"
+  },
+  {
+   "id": "hf:poopooness/H3-Loras",
+   "source": "huggingface",
+   "name": "H3-Loras",
+   "author": "poopooness",
+   "url": "https://huggingface.co/poopooness/H3-Loras",
+   "base": "video",
+   "kind": "other",
+   "tasks": [
+    "ref2va",
+    "fl2va",
+    "t2va"
+   ],
+   "downloads": 16511,
+   "downloads_month": 6696,
+   "likes": 8,
+   "license": "apache-2.0",
+   "tags": [
+    "minimax-h3",
+    "text-to-video",
+    "audio-video"
+   ],
+   "triggers": [],
+   "files": [
+    "Blacked_Doggystyle_v1.0.safetensors",
+    "Cinema-MH3-V02_000010000.safetensors",
+    "DoublePene750.safetensors",
+    "H3_Combat_V2.safetensors",
+    "H3_Motion_BoosterV2.safetensors",
+    "H3_Slop_Twerk_V0.1.safetensors",
+    "H3_cunnilingus_v2.safetensors",
+    "H3_footjob_v0_step1000_fixed.safetensors",
+    "HMCumshot_V2.safetensors",
+    "HMMasturbationV1.safetensors",
+    "HMNSFW-AIO-V2.5.safetensors",
+    "HMNSFW_AIO_V2.safetensors",
+    "MH3_Cum_05b.safetensors",
+    "MM-H3 - Blowjob v2.1.safetensors",
+    "MM-H3 - Blowjob v3.safetensors",
+    "MM-H3 - Dildo Masturbation v2.safetensors",
+    "MM-H3 - Hand in Panties.safetensors",
+    "MM-H3 - Passionate Kiss.safetensors",
+    "MinimaxH3-Fingering_000002000.safetensors",
+    "Minimaxh3-Licking_Balls_and_Penis-Ref2V-512_000000552.safetensors",
+    "MysticXXX_MMH3-V4-ref2va.safetensors",
+    "MysticXXX_MMH3-V4.safetensors",
+    "NSFW_ANIME_V6_H3-step00008100.safetensors",
+    "NSFW_ANIME_V7_H3-step00019500.safetensors",
+    "PLORA_H3_V2-step00006300.safetensors",
+    "PenisV2_minimax-h3_epoch60.safetensors",
+    "Pussy4nus_Epoch80.safetensors",
+    "SexGod-NaughtyTimes-v2-rank256.safetensors",
+    "Titjob - Titfuck v0.95.safetensors",
+    "Trib-e41657fb.safetensors",
+    "VBVR_H3_attn_only.safetensors",
+    "Vagina_minimax-h3_epoch20.safetensors",
+    "breastplayjiggle_h3_v2.safetensors",
+    "cum_facial_000005400.safetensors",
+    "deepthroat_v02.safetensors",
+    "deepthroat_v1.safetensors",
+    "epic_cumshots-MiniMaxH3-ALPHA-CUMSH0T.safetensors",
+    "face_cum_000000750.safetensors",
+    "face_cum_000001000.safetensors",
+    "minimax_h3_turbo_v4_step600_ema.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-09-16"
+  },
+  {
+   "id": "hf:Imagineer13/H3-Anti-Burn-LoRA",
+   "source": "huggingface",
+   "name": "H3-Anti-Burn-LoRA",
+   "author": "Imagineer13",
+   "url": "https://huggingface.co/Imagineer13/H3-Anti-Burn-LoRA",
+   "base": "video",
+   "kind": "tool",
+   "tasks": [
+    "t2va"
+   ],
+   "downloads": 16484,
+   "downloads_month": 9195,
+   "likes": 18,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "video",
+    "video-continuation",
+    "comfyui",
+    "text-to-video"
+   ],
+   "triggers": [],
+   "files": [
+    "h3_antiburn_universal_v1.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-10-14"
+  },
+  {
+   "id": "hf:siraxe/H3_slider_experiments",
+   "source": "huggingface",
+   "name": "H3_slider_experiments",
+   "author": "siraxe",
+   "url": "https://huggingface.co/siraxe/H3_slider_experiments",
+   "base": "video",
+   "kind": "tool",
+   "tasks": [
+    "t2va"
+   ],
+   "downloads": 14575,
+   "downloads_month": 3854,
+   "likes": 43,
+   "license": "",
+   "tags": [
+    "minimax-h3",
+    "text-to-audio",
+    "diffusers",
+    "speed",
+    "slider",
+    "detail",
+    "text-to-video",
+    "en"
+   ],
+   "triggers": [],
+   "files": [
+    "H3_CAMERA_ARC_slider.safetensors",
+    "H3_DETAIL_slider.safetensors",
+    "H3_DETAIL_slider_rank4_fro80.safetensors",
+    "H3_HIGH_ALTITUDE_slider_rank4.safetensors",
+    "H3_SMEAR_slider.safetensors",
+    "H3_SMEAR_slider_rank4_fro90.safetensors",
+    "H3_SPEED_slider.safetensors",
+    "H3_SPEED_slider_rank4_fro90.safetensors",
+    "H3_sun_fog_slider.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-09"
+  },
+  {
+   "id": "civitai:3014078",
+   "source": "civitai",
+   "name": "[MMH3] Realism Slider",
+   "author": "alcaitiff",
+   "url": "https://civitai.com/models/3014078",
+   "base": "video",
+   "kind": "tool",
+   "tasks": [],
+   "downloads": 14019,
+   "downloads_month": null,
+   "likes": 511,
+   "license": "see listing",
+   "tags": [
+    "realism",
+    "style",
+    "skin",
+    "slider"
+   ],
+   "triggers": [],
+   "files": [
+    "MMH3-RealismSlider-V1.safetensors"
+   ],
+   "size_mb": 3,
+   "updated": "2026-10-21"
+  },
+  {
+   "id": "civitai:2929860",
+   "source": "civitai",
+   "name": "Minimax H3 Turbo | REF2VA | FL2VA | Hybrid",
+   "author": "Darksidewalker",
+   "url": "https://civitai.com/models/2929860",
+   "base": "video",
+   "kind": "speed",
+   "tasks": [
+    "ref2va",
+    "fl2va"
+   ],
+   "downloads": 12847,
+   "downloads_month": null,
+   "likes": 428,
+   "license": "see listing",
+   "tags": [
+    "dasiwa",
+    "assets",
+    "hybrid",
+    "fl2va",
+    "ref2va",
+    "minimax h3",
+    "turbo"
+   ],
+   "triggers": [],
+   "files": [
+    "minimax_h3_PDMD_DMAD_4step_r256_add_fro1_turbo_lora.safetensors"
+   ],
+   "size_mb": 2366,
+   "updated": "2026-10-05"
+  },
+  {
+   "id": "hf:Rkss/Minimax_h3_fl2v_lightx2v_turbo_4to8step_768p_v4_step600_dareties_native",
+   "source": "huggingface",
+   "name": "Minimax_h3_fl2v_lightx2v_turbo_4to8step_768p_v4_step600_dareties_native",
+   "author": "Rkss",
+   "url": "https://huggingface.co/Rkss/Minimax_h3_fl2v_lightx2v_turbo_4to8step_768p_v4_step600_dareties_native",
+   "base": "video",
+   "kind": "speed",
+   "tasks": [
+    "fl2va"
+   ],
+   "downloads": 12426,
+   "downloads_month": 7040,
+   "likes": 2,
+   "license": "",
+   "tags": [
+    "minimax-h3",
+    "video-generation",
+    "comfyui",
+    "experimental"
+   ],
+   "triggers": [],
+   "files": [
+    "minimax_h3_fl2v_lightx2v_turbo_4to8step_v0.1-v1.0_768p_v4_step600_dareties_fro095_native.safetensors",
+    "minimax_h3_fl2v_lightx2v_turbo_4to8step_v0.1-v1.0_768p_v4_step600_dareties_fro095_pruned.safetensors",
+    "minimax_h3_fl2va_turbo_multistep_v4_step600_delta_cwb_7_contrib_fro0995_pruned.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-09-16"
+  },
+  {
+   "id": "hf:JOKER141/MiniMax-H3-Weapon-Combat-LoRA",
+   "source": "huggingface",
+   "name": "MiniMax-H3-Weapon-Combat-LoRA",
+   "author": "JOKER141",
+   "url": "https://huggingface.co/JOKER141/MiniMax-H3-Weapon-Combat-LoRA",
+   "base": "video",
+   "kind": "motion",
+   "tasks": [],
+   "downloads": 12420,
+   "downloads_month": 5160,
+   "likes": 47,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "video-generation",
+    "weapon-combat",
+    "action",
+    "motion",
+    "en"
+   ],
+   "triggers": [],
+   "files": [
+    "Bunny_weapon_combatV1.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-10-25"
+  },
+  {
+   "id": "hf:Iwannapose/minimax_h3_pdmd_2nfe_comfyui",
+   "source": "huggingface",
+   "name": "minimax_h3_pdmd_2nfe_comfyui",
+   "author": "Iwannapose",
+   "url": "https://huggingface.co/Iwannapose/minimax_h3_pdmd_2nfe_comfyui",
+   "base": "video",
+   "kind": "speed",
+   "tasks": [
+    "t2va"
+   ],
+   "downloads": 11608,
+   "downloads_month": 4208,
+   "likes": 20,
+   "license": "apache-2.0",
+   "tags": [
+    "diffusers",
+    "video-generation",
+    "distillation",
+    "pdmd",
+    "comfyui",
+    "text-to-video"
+   ],
+   "triggers": [],
+   "files": [
+    "minimax_h3_pdmd_2nfe_comfyui.safetensors",
+    "minimax_h3_pdmd_2nfe_comfyui_fp32.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-09-30"
+  },
+  {
+   "id": "hf:MATLOWAI/MiniMax-H3-ORB360-CardSpin",
+   "source": "huggingface",
+   "name": "MiniMax-H3-ORB360-CardSpin",
+   "author": "MATLOWAI",
+   "url": "https://huggingface.co/MATLOWAI/MiniMax-H3-ORB360-CardSpin",
+   "base": "video",
+   "kind": "camera",
+   "tasks": [
+    "ref2va",
+    "fl2va"
+   ],
+   "downloads": 11332,
+   "downloads_month": 4379,
+   "likes": 65,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "video",
+    "ref2va",
+    "orbit",
+    "camera-control",
+    "novel-view",
+    "musubi-tuner",
+    "comfyui"
+   ],
+   "triggers": [],
+   "files": [
+    "minimax_h3_orb360_cardspin_step50.safetensors",
+    "minimax_h3_orb360_cardspin_v2_step50.safetensors",
+    "minimax_h3_orb360_step1500.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-09-30"
+  },
+  {
+   "id": "civitai:2890788",
+   "source": "civitai",
+   "name": "BUNNY General Motion Continuity Repair",
+   "author": "FourBunny",
+   "url": "https://civitai.com/models/2890788",
+   "base": "video",
+   "kind": "motion",
+   "tasks": [],
+   "downloads": 10950,
+   "downloads_month": null,
+   "likes": 555,
+   "license": "see listing",
+   "tags": [
+    "concept",
+    "motion",
+    "continuity",
+    "minimax h3"
+   ],
+   "triggers": [],
+   "files": [
+    "Motion_Repair_V2.safetensors"
+   ],
+   "size_mb": 148,
+   "updated": "2026-09-28"
+  },
+  {
+   "id": "civitai:2890588",
+   "source": "civitai",
+   "name": "Minimax H3 Cinematic V2",
+   "author": "TuTu_1018",
+   "url": "https://civitai.com/models/2890588",
+   "base": "video",
+   "kind": "look",
+   "tasks": [],
+   "downloads": 10165,
+   "downloads_month": null,
+   "likes": 351,
+   "license": "see listing",
+   "tags": [
+    "movie",
+    "style",
+    "realistic",
+    "reality"
+   ],
+   "triggers": [],
+   "files": [
+    "H3\u7535\u5f71\u611fV2.0.safetensors"
+   ],
+   "size_mb": 148,
+   "updated": "2026-10-20"
+  },
+  {
+   "id": "hf:JOKER141/MiniMaxH3-GunFu-Gunfight-LORA",
+   "source": "huggingface",
+   "name": "MiniMaxH3-GunFu-Gunfight-LORA",
+   "author": "JOKER141",
+   "url": "https://huggingface.co/JOKER141/MiniMaxH3-GunFu-Gunfight-LORA",
+   "base": "video",
+   "kind": "motion",
+   "tasks": [],
+   "downloads": 9370,
+   "downloads_month": 4935,
+   "likes": 25,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "video-generation",
+    "action",
+    "motion",
+    "gunfu",
+    "en"
+   ],
+   "triggers": [],
+   "files": [
+    "GunFu.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-10-25"
+  },
+  {
+   "id": "civitai:2134096",
+   "source": "civitai",
+   "name": "Wanderer's Sharp Details | Krea2 + MOSS + FLUX + ZiT + Klein + ERNIE + MiniMax H3 Image",
+   "author": "ImWanderer",
+   "url": "https://civitai.com/models/2134096",
+   "base": "image",
+   "kind": "look",
+   "tasks": [
+    "image"
+   ],
+   "downloads": 9066,
+   "downloads_month": null,
+   "likes": 525,
+   "license": "see listing",
+   "tags": [
+    "style",
+    "realistic",
+    "flux"
+   ],
+   "triggers": [],
+   "files": [
+    "MH3wSh4rpD3tails.safetensors"
+   ],
+   "size_mb": 148,
+   "updated": "2026-11-23"
+  },
+  {
+   "id": "hf:father558/H3-Open-Regenerate-2K-ComfyUI-r128",
+   "source": "huggingface",
+   "name": "H3-Open-Regenerate-2K-ComfyUI-r128",
+   "author": "father558",
+   "url": "https://huggingface.co/father558/H3-Open-Regenerate-2K-ComfyUI-r128",
+   "base": "video",
+   "kind": "tool",
+   "tasks": [],
+   "downloads": 8644,
+   "downloads_month": 6750,
+   "likes": 10,
+   "license": "",
+   "tags": [
+    "minimax-h3",
+    "comfyui",
+    "video-refinement"
+   ],
+   "triggers": [],
+   "files": [
+    "minimax_h3_open_regenerate_2k_r128_comfyui_bf16.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-10-28"
+  },
+  {
+   "id": "civitai:2966380",
+   "source": "civitai",
+   "name": "Minimax H3 - Male Pov",
+   "author": "rmanb2",
+   "url": "https://civitai.com/models/2966380",
+   "base": "video",
+   "kind": "camera",
+   "tasks": [],
+   "downloads": 8443,
+   "downloads_month": null,
+   "likes": 343,
+   "license": "see listing",
+   "tags": [
+    "concept",
+    "pov",
+    "h3",
+    "minimax"
+   ],
+   "triggers": [
+    "mpov, first-person perspective pov video"
+   ],
+   "files": [
+    "MMH3-MPOV.zip",
+    "MMH3-MPOV.safetensors"
+   ],
+   "size_mb": 973,
+   "updated": "2026-09-26"
+  },
+  {
+   "id": "hf:HAOOOOOOO51/Minimax_h3_fl2v_lightx2v_turbo_4to8step_v0.1-v1.0_768p_v4_step600_dareties_fro095_pruned",
+   "source": "huggingface",
+   "name": "Minimax_h3_fl2v_lightx2v_turbo_4to8step_v0.1-v1.0_768p_v4_step600_dareties_fro095_pruned",
+   "author": "HAOOOOOOO51",
+   "url": "https://huggingface.co/HAOOOOOOO51/Minimax_h3_fl2v_lightx2v_turbo_4to8step_v0.1-v1.0_768p_v4_step600_dareties_fro095_pruned",
+   "base": "video",
+   "kind": "speed",
+   "tasks": [
+    "fl2va"
+   ],
+   "downloads": 7433,
+   "downloads_month": 5951,
+   "likes": 1,
+   "license": "",
+   "tags": [
+    "minimax-h3",
+    "video-generation",
+    "comfyui",
+    "experimental"
+   ],
+   "triggers": [],
+   "files": [
+    "minimax_h3_fl2v_lightx2v_turbo_4to8step_v0.1-v1.0_768p_v4_step600_dareties_fro095_pruned.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-08-30"
+  },
+  {
+   "id": "civitai:2985458",
+   "source": "civitai",
+   "name": "Motion-Speed-MMH3-SLIDER",
+   "author": "make676767",
+   "url": "https://civitai.com/models/2985458",
+   "base": "video",
+   "kind": "tool",
+   "tasks": [],
+   "downloads": 6817,
+   "downloads_month": null,
+   "likes": 306,
+   "license": "see listing",
+   "tags": [
+    "action",
+    "motion",
+    "slider",
+    "speed",
+    "weapon"
+   ],
+   "triggers": [],
+   "files": [
+    "KinetiX_dyn_motion_speed_h3_v2.0_workflow_resources.zip",
+    "KinetiX_dyn_motion_speed_h3_v2.safetensors"
+   ],
+   "size_mb": 5,
+   "updated": "2026-11-26"
+  },
+  {
+   "id": "civitai:2884206",
+   "source": "civitai",
+   "name": "Minimax H3 Photorealistic Image Generator (LORA + Workflow)",
+   "author": "JonXL",
+   "url": "https://civitai.com/models/2884206",
+   "base": "video",
+   "kind": "look",
+   "tasks": [],
+   "downloads": 6613,
+   "downloads_month": null,
+   "likes": 173,
+   "license": "see listing",
+   "tags": [
+    "photorealism",
+    "style",
+    "image generation",
+    "h3 image generator"
+   ],
+   "triggers": [
+    "ph0t0r34l"
+   ],
+   "files": [
+    "h3_photoreal_ph0t0r34l_1024-step00003780.safetensors",
+    "h3_photoreal_ph0t0r34l_1024-step00003990.safetensors",
+    "JXL_H3_TIR2V_V7G.zip"
+   ],
+   "size_mb": 569,
+   "updated": "2026-08-23"
+  },
+  {
+   "id": "hf:SOLRICKS/MiniMax-H3-Upscaler",
+   "source": "huggingface",
+   "name": "MiniMax-H3-Upscaler",
+   "author": "SOLRICKS",
+   "url": "https://huggingface.co/SOLRICKS/MiniMax-H3-Upscaler",
+   "base": "video",
+   "kind": "tool",
+   "tasks": [],
+   "downloads": 6555,
+   "downloads_month": 6555,
+   "likes": 8,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "comfyui",
+    "video-upscaling",
+    "int8",
+    "experimental",
+    "latent-upscaler",
+    "video-to-video"
+   ],
+   "triggers": [],
+   "files": [
+    "h3_upscale_refiner_int8.safetensors",
+    "minimax_h3_latent_upscaler_3d_conv_v1_fp16.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-28"
+  },
+  {
+   "id": "civitai:2925394",
+   "source": "civitai",
+   "name": "Natural Face & Speech H3/LTX 2.5",
+   "author": "AdaptiveVision",
+   "url": "https://civitai.com/models/2925394",
+   "base": "video",
+   "kind": "other",
+   "tasks": [
+    "fl2va",
+    "t2va"
+   ],
+   "downloads": 6395,
+   "downloads_month": null,
+   "likes": 224,
+   "license": "see listing",
+   "tags": [
+    "concept",
+    "lora",
+    "h3",
+    "minimax",
+    "i2v",
+    "t2v"
+   ],
+   "triggers": [],
+   "files": [
+    "nafasp_h3_lora_v2_500.safetensors"
+   ],
+   "size_mb": 296,
+   "updated": "2026-09-19"
+  },
+  {
+   "id": "hf:WepeNerd/H3_Ripple",
+   "source": "huggingface",
+   "name": "H3_Ripple",
+   "author": "WepeNerd",
+   "url": "https://huggingface.co/WepeNerd/H3_Ripple",
+   "base": "video",
+   "kind": "effect",
+   "tasks": [],
+   "downloads": 6065,
+   "downloads_month": 6048,
+   "likes": 67,
+   "license": "",
+   "tags": [
+    "minimax-h3",
+    "comfyui",
+    "video-editing",
+    "video-to-video"
+   ],
+   "triggers": [],
+   "files": [
+    "minimax_H3_Ripple-v1.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-05"
+  },
+  {
+   "id": "hf:linoyts/MiniMax-H3-Image-pDMD-2steps",
+   "source": "huggingface",
+   "name": "MiniMax-H3-Image-pDMD-2steps",
+   "author": "linoyts",
+   "url": "https://huggingface.co/linoyts/MiniMax-H3-Image-pDMD-2steps",
+   "base": "image",
+   "kind": "speed",
+   "tasks": [
+    "image"
+   ],
+   "downloads": 5935,
+   "downloads_month": 5935,
+   "likes": 3,
+   "license": "other",
+   "tags": [
+    "diffusers",
+    "minimax-h3",
+    "text-to-image",
+    "image-to-image",
+    "image-editing",
+    "distillation",
+    "dmd",
+    "pdmd"
+   ],
+   "triggers": [],
+   "files": [
+    "pytorch_lora_weights.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-13"
+  },
+  {
+   "id": "civitai:2929154",
+   "source": "civitai",
+   "name": "[MMH3] Detail Slider",
+   "author": "alcaitiff",
+   "url": "https://civitai.com/models/2929154",
+   "base": "video",
+   "kind": "tool",
+   "tasks": [],
+   "downloads": 5352,
+   "downloads_month": null,
+   "likes": 264,
+   "license": "see listing",
+   "tags": [
+    "detail",
+    "tool",
+    "slider"
+   ],
+   "triggers": [],
+   "files": [
+    "DetailSlider-V1.safetensors"
+   ],
+   "size_mb": 5,
+   "updated": "2026-09-10"
+  },
+  {
+   "id": "civitai:3041489",
+   "source": "civitai",
+   "name": "MMH3 Realism Slider V2 \u2014 HyperFlow H3 Flash & MiniMax H3",
+   "author": "voidhunter77",
+   "url": "https://civitai.com/models/3041489",
+   "base": "video",
+   "kind": "tool",
+   "tasks": [
+    "ref2va"
+   ],
+   "downloads": 5093,
+   "downloads_month": null,
+   "likes": 116,
+   "license": "see listing",
+   "tags": [
+    "realism",
+    "style",
+    "skin",
+    "slider",
+    "minimax h3",
+    "hyperflow"
+   ],
+   "triggers": [],
+   "files": [
+    "MMH3-Realism-V2-HyperFlow-ref2va.safetensors"
+   ],
+   "size_mb": 71,
+   "updated": "2026-11-11"
+  },
+  {
+   "id": "civitai:3025511",
+   "source": "civitai",
+   "name": "MiniMaxH3_Enhancers",
+   "author": "vrgamedevgirl",
+   "url": "https://civitai.com/models/3025511",
+   "base": "video",
+   "kind": "tool",
+   "tasks": [],
+   "downloads": 4910,
+   "downloads_month": null,
+   "likes": 166,
+   "license": "see listing",
+   "tags": [
+    "style",
+    "enhancer",
+    "minimax h3"
+   ],
+   "triggers": [],
+   "files": [
+    "MiniMaxH3_Enhancer_minimaxh3_3432130_epoch_10.safetensors"
+   ],
+   "size_mb": 296,
+   "updated": "2026-10-28"
+  },
+  {
+   "id": "civitai:2899220",
+   "source": "civitai",
+   "name": "Minimax H3: t2va (T2V) \u2013 Polyhedron: Perfect Eyes // Perfect Skin // Perfect Hands",
+   "author": "Polyhedron_AI",
+   "url": "https://civitai.com/models/2899220",
+   "base": "video",
+   "kind": "look",
+   "tasks": [
+    "t2va"
+   ],
+   "downloads": 4832,
+   "downloads_month": null,
+   "likes": 156,
+   "license": "see listing",
+   "tags": [
+    "perfect skin",
+    "perfect hands",
+    "perfect eyes",
+    "perfe8ct",
+    "assets"
+   ],
+   "triggers": [
+    "perfe8ct",
+    "perfect hands",
+    "perfect skin",
+    "perfect eyes"
+   ],
+   "files": [
+    "polyhedron_minimax_h3_image_lora_v2__perfe8ct.safetensors"
+   ],
+   "size_mb": 296,
+   "updated": "2026-08-29"
+  },
+  {
+   "id": "hf:Ashmotv/H3-Style-Transfer-LoRA",
+   "source": "huggingface",
+   "name": "H3-Style-Transfer-LoRA",
+   "author": "Ashmotv",
+   "url": "https://huggingface.co/Ashmotv/H3-Style-Transfer-LoRA",
+   "base": "video",
+   "kind": "look",
+   "tasks": [
+    "ref2va",
+    "fl2va"
+   ],
+   "downloads": 4514,
+   "downloads_month": 4514,
+   "likes": 32,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "image-to-video",
+    "video-to-video",
+    "diffusers",
+    "ref2va",
+    "style-transfer",
+    "comfyui"
+   ],
+   "triggers": [],
+   "files": [
+    "Style_transfer_DS_step1080.safetensors",
+    "Style_transfer_v1.1_AIToolkit_step1600.safetensors",
+    "experimental/Style_transfer_merge_balanced.safetensors",
+    "experimental/Style_transfer_merge_latetame2.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-26"
+  },
+  {
+   "id": "civitai:2937713",
+   "source": "civitai",
+   "name": "Minimax H3 Cinematic Version (Official Release) (No Tensor Errors)",
+   "author": "TuTu_1018",
+   "url": "https://civitai.com/models/2937713",
+   "base": "video",
+   "kind": "look",
+   "tasks": [],
+   "downloads": 3560,
+   "downloads_month": null,
+   "likes": 114,
+   "license": "see listing",
+   "tags": [
+    "style",
+    "realistic",
+    "reality",
+    "cinematic quality"
+   ],
+   "triggers": [],
+   "files": [
+    "\u7535\u5f71\u611floraV1.0\u6b63\u5f0f\u7248_\u526a\u679d\u4e0e\u975e\u526a\u679d\u901a\u7528.safetensors"
+   ],
+   "size_mb": 296,
+   "updated": "2026-09-14"
+  },
+  {
+   "id": "civitai:2909069",
+   "source": "civitai",
+   "name": "Retro 90's Anime / Golden Boy Style Lora - H3",
+   "author": "tazmannner379",
+   "url": "https://civitai.com/models/2909069",
+   "base": "video",
+   "kind": "look",
+   "tasks": [],
+   "downloads": 3527,
+   "downloads_month": null,
+   "likes": 236,
+   "license": "see listing",
+   "tags": [
+    "style"
+   ],
+   "triggers": [
+    "retro 90s 2d anime style, golden boy style,"
+   ],
+   "files": [
+    "GOLDENBOY_H3_V3-step00004500.safetensors"
+   ],
+   "size_mb": 284,
+   "updated": "2026-10-14"
+  },
+  {
+   "id": "civitai:2975645",
+   "source": "civitai",
+   "name": "MMH3 - Locked Stabilization (Camera locked to target)",
+   "author": "rmanb2",
+   "url": "https://civitai.com/models/2975645",
+   "base": "video",
+   "kind": "camera",
+   "tasks": [],
+   "downloads": 3299,
+   "downloads_month": null,
+   "likes": 160,
+   "license": "see listing",
+   "tags": [
+    "minimax",
+    "concept",
+    "camera",
+    "h3"
+   ],
+   "triggers": [
+    "the camera is centred on",
+    "lockstab"
+   ],
+   "files": [
+    "MMH3-LOCKSTAB-MORE.safetensors",
+    "MMH3-LOCKSTAB.zip"
+   ],
+   "size_mb": 63,
+   "updated": "2026-09-30"
+  },
+  {
+   "id": "civitai:2650155",
+   "source": "civitai",
+   "name": "Environmental Anime Style Mix (Makoto Shinkai) - H3 / LTX 2.3",
+   "author": "tazmannner379",
+   "url": "https://civitai.com/models/2650155",
+   "base": "video",
+   "kind": "look",
+   "tasks": [],
+   "downloads": 3186,
+   "downloads_month": null,
+   "likes": 176,
+   "license": "see listing",
+   "tags": [
+    "style"
+   ],
+   "triggers": [
+    "2d anime style, art by makoto shinkai"
+   ],
+   "files": [
+    "YOURNAME_H3_V1-step00009900.safetensors"
+   ],
+   "size_mb": 284,
+   "updated": "2026-09-06"
+  },
+  {
+   "id": "civitai:2934116",
+   "source": "civitai",
+   "name": "[MMH3] Bullet Time",
+   "author": "alcaitiff",
+   "url": "https://civitai.com/models/2934116",
+   "base": "video",
+   "kind": "camera",
+   "tasks": [],
+   "downloads": 3137,
+   "downloads_month": null,
+   "likes": 240,
+   "license": "see listing",
+   "tags": [
+    "concept",
+    "bullet time"
+   ],
+   "triggers": [
+    "bullet-time"
+   ],
+   "files": [
+    "BulletTime-MMH3.safetensors"
+   ],
+   "size_mb": 96,
+   "updated": "2026-09-13"
+  },
+  {
+   "id": "civitai:2932599",
+   "source": "civitai",
+   "name": "slapface",
+   "author": "vxcell",
+   "url": "https://civitai.com/models/2932599",
+   "base": "video",
+   "kind": "motion",
+   "tasks": [],
+   "downloads": 2958,
+   "downloads_month": null,
+   "likes": 168,
+   "license": "see listing",
+   "tags": [
+    "slap",
+    "action",
+    "slapping"
+   ],
+   "triggers": [],
+   "files": [
+    "slapface.safetensors"
+   ],
+   "size_mb": 142,
+   "updated": "2026-09-12"
+  },
+  {
+   "id": "civitai:2989135",
+   "source": "civitai",
+   "name": "Restore Enhance Improve",
+   "author": "Nugus",
+   "url": "https://civitai.com/models/2989135",
+   "base": "video",
+   "kind": "tool",
+   "tasks": [],
+   "downloads": 2937,
+   "downloads_month": null,
+   "likes": 195,
+   "license": "see listing",
+   "tags": [
+    "restore",
+    "concept",
+    "video",
+    "restoration",
+    "improve",
+    "enhance"
+   ],
+   "triggers": [
+    "Restore this video to high visual quality by recovering fine detail and reducing pixelation, block artifacts, and compression noise while preserving the original scene, natural colors, and motion."
+   ],
+   "files": [
+    "Restore_Enhance_Improve_rank16_v1_H3-lora.safetensors",
+    "RestoreEnhanceImproveWorkflow.json"
+   ],
+   "size_mb": 142,
+   "updated": "2026-10-07"
+  },
+  {
+   "id": "civitai:2871922",
+   "source": "civitai",
+   "name": "DC Vast Expanse",
+   "author": "dkpc69",
+   "url": "https://civitai.com/models/2871922",
+   "base": "image",
+   "kind": "look",
+   "tasks": [
+    "image"
+   ],
+   "downloads": 2921,
+   "downloads_month": null,
+   "likes": 317,
+   "license": "see listing",
+   "tags": [
+    "futuristic",
+    "midjourney",
+    "high quality",
+    "portrait",
+    "sci-fi",
+    "epic",
+    "fantasy",
+    "portraits"
+   ],
+   "triggers": [
+    "DCVSTEXP."
+   ],
+   "files": [
+    "DC_Vast_Expanse_[MinimaxH3Image][GPT4.1Captioned][Trigger=DCVSTEXP.][Rank32]_v1.safetensors"
+   ],
+   "size_mb": 296,
+   "updated": "2026-11-21"
+  },
+  {
+   "id": "civitai:2946392",
+   "source": "civitai",
+   "name": "ASMR Whisper Audio Minimax H3",
+   "author": "AdaptiveVision",
+   "url": "https://civitai.com/models/2946392",
+   "base": "video",
+   "kind": "other",
+   "tasks": [
+    "fl2va",
+    "t2va"
+   ],
+   "downloads": 2851,
+   "downloads_month": null,
+   "likes": 188,
+   "license": "see listing",
+   "tags": [
+    "concept",
+    "lora",
+    "h3",
+    "minimax",
+    "i2v",
+    "t2v"
+   ],
+   "triggers": [],
+   "files": [
+    "aswhm_lora_v1_500.safetensors"
+   ],
+   "size_mb": 148,
+   "updated": "2026-09-18"
+  },
+  {
+   "id": "civitai:2957855",
+   "source": "civitai",
+   "name": "Cinematic Fantasy",
+   "author": "Nugus",
+   "url": "https://civitai.com/models/2957855",
+   "base": "video",
+   "kind": "look",
+   "tasks": [],
+   "downloads": 2718,
+   "downloads_month": null,
+   "likes": 278,
+   "license": "see listing",
+   "tags": [
+    "cinematic",
+    "style",
+    "armor",
+    "knight",
+    "magic",
+    "sword",
+    "drama",
+    "fantasy"
+   ],
+   "triggers": [],
+   "files": [
+    "Cinematic_Fantasy_rank16_v1_H3-lora.safetensors"
+   ],
+   "size_mb": 142,
+   "updated": "2026-09-23"
+  },
+  {
+   "id": "civitai:2979777",
+   "source": "civitai",
+   "name": "Minimax H3 Motion Combat Reasoning | REF2VA | FL2VA | Hybrid",
+   "author": "Darksidewalker",
+   "url": "https://civitai.com/models/2979777",
+   "base": "video",
+   "kind": "motion",
+   "tasks": [
+    "ref2va",
+    "fl2va"
+   ],
+   "downloads": 2646,
+   "downloads_month": null,
+   "likes": 155,
+   "license": "see listing",
+   "tags": [
+    "concept",
+    "motion",
+    "minimax",
+    "booster",
+    "reasoning"
+   ],
+   "triggers": [],
+   "files": [
+    "DaSiWa-MMH3-Motion-Combat-Reasoning_r128.safetensors"
+   ],
+   "size_mb": 317,
+   "updated": "2026-10-02"
+  },
+  {
+   "id": "civitai:2857065",
+   "source": "civitai",
+   "name": "Drone Shot",
+   "author": "Lokitsar",
+   "url": "https://civitai.com/models/2857065",
+   "base": "video",
+   "kind": "camera",
+   "tasks": [],
+   "downloads": 2624,
+   "downloads_month": null,
+   "likes": 172,
+   "license": "see listing",
+   "tags": [
+    "drone",
+    "concept",
+    "camera movement",
+    "banking",
+    "speed",
+    "dive",
+    "motion photography",
+    "cinematic"
+   ],
+   "triggers": [
+    "dr0nesh0t"
+   ],
+   "files": [
+    "dr0nesh0t_aerial_flyover_000000500.safetensors"
+   ],
+   "size_mb": 148,
+   "updated": "2026-08-14"
+  },
+  {
+   "id": "civitai:2924512",
+   "source": "civitai",
+   "name": "Minimax H3 Image Upscaler (LORA + Workflow & Batch)",
+   "author": "JonXL",
+   "url": "https://civitai.com/models/2924512",
+   "base": "video",
+   "kind": "tool",
+   "tasks": [],
+   "downloads": 2523,
+   "downloads_month": null,
+   "likes": 88,
+   "license": "see listing",
+   "tags": [
+    "concept"
+   ],
+   "triggers": [],
+   "files": [
+    "JXL_H3_Upscale_Workflows_V2.zip",
+    "h3_upscale_1920.safetensors"
+   ],
+   "size_mb": 0,
+   "updated": "2026-09-08"
+  },
+  {
+   "id": "civitai:2901588",
+   "source": "civitai",
+   "name": "H3 PK Parasyte Turbo",
+   "author": "Plaguekind",
+   "url": "https://civitai.com/models/2901588",
+   "base": "video",
+   "kind": "speed",
+   "tasks": [],
+   "downloads": 2460,
+   "downloads_month": null,
+   "likes": 152,
+   "license": "see listing",
+   "tags": [
+    "turbo",
+    "minimax",
+    "assets"
+   ],
+   "triggers": [],
+   "files": [
+    "H3-PK-Parasyte-Turbo.safetensors"
+   ],
+   "size_mb": 2018,
+   "updated": "2026-08-30"
+  },
+  {
+   "id": "civitai:2941229",
+   "source": "civitai",
+   "name": "[MMH3] Video Age Slider",
+   "author": "alcaitiff",
+   "url": "https://civitai.com/models/2941229",
+   "base": "video",
+   "kind": "tool",
+   "tasks": [],
+   "downloads": 2445,
+   "downloads_month": null,
+   "likes": 143,
+   "license": "see listing",
+   "tags": [
+    "tool",
+    "video",
+    "quality",
+    "age"
+   ],
+   "triggers": [],
+   "files": [
+    "MMH3-VideoAgeSlider-V1.safetensors"
+   ],
+   "size_mb": 7,
+   "updated": "2026-09-16"
+  },
+  {
+   "id": "civitai:2980230",
+   "source": "civitai",
+   "name": "MiniMax H3 \u2014 2D Anime \u2194 Realism Style Slider",
+   "author": "adf992000",
+   "url": "https://civitai.com/models/2980230",
+   "base": "video",
+   "kind": "tool",
+   "tasks": [
+    "ref2va"
+   ],
+   "downloads": 2346,
+   "downloads_month": null,
+   "likes": 115,
+   "license": "see listing",
+   "tags": [
+    "anime",
+    "style",
+    "minimax h3"
+   ],
+   "triggers": [],
+   "files": [
+    "H3_Ref2V_Anime_Slider_v1.safetensors"
+   ],
+   "size_mb": 74,
+   "updated": "2026-10-02"
+  },
+  {
+   "id": "hf:SimpleTuner/minimax-h3-image-domokun-2048",
+   "source": "huggingface",
+   "name": "minimax-h3-image-domokun-2048",
+   "author": "SimpleTuner",
+   "url": "https://huggingface.co/SimpleTuner/minimax-h3-image-domokun-2048",
+   "base": "image",
+   "kind": "other",
+   "tasks": [
+    "image"
+   ],
+   "downloads": 1711,
+   "downloads_month": 1711,
+   "likes": 0,
+   "license": "other",
+   "tags": [
+    "diffusers",
+    "minimaxh3",
+    "minimaxh3-diffusers",
+    "text-to-video",
+    "image-to-video",
+    "simpletuner",
+    "safe-for-work",
+    "standard"
+   ],
+   "triggers": [],
+   "files": [
+    "checkpoint-500/pytorch_lora_weights.safetensors",
+    "pytorch_lora_weights.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-13"
+  },
+  {
+   "id": "hf:ausboss/MiniMax-H3-Image-Outpaint-LoRA",
+   "source": "huggingface",
+   "name": "MiniMax-H3-Image-Outpaint-LoRA",
+   "author": "ausboss",
+   "url": "https://huggingface.co/ausboss/MiniMax-H3-Image-Outpaint-LoRA",
+   "base": "image",
+   "kind": "tool",
+   "tasks": [
+    "image"
+   ],
+   "downloads": 1367,
+   "downloads_month": 1367,
+   "likes": 21,
+   "license": "other",
+   "tags": [
+    "minimax-h3",
+    "outpainting",
+    "uncrop",
+    "minimax-h3-image",
+    "comfyui",
+    "ai-toolkit",
+    "image-to-image"
+   ],
+   "triggers": [],
+   "files": [
+    "minimax-h3-image-outpaint-2000.safetensors",
+    "minimax-h3-image-outpaint.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-26"
+  },
+  {
+   "id": "civitai:3010902",
+   "source": "civitai",
+   "name": "[MOSS|H3 image] ningenmame (\u306b\u3093\u3052\u3093\u307e\u3081) style",
+   "author": "KaleidRuby",
+   "url": "https://civitai.com/models/3010902",
+   "base": "image",
+   "kind": "look",
+   "tasks": [
+    "image"
+   ],
+   "downloads": 1227,
+   "downloads_month": null,
+   "likes": 52,
+   "license": "see listing",
+   "tags": [
+    "style"
+   ],
+   "triggers": [
+    "@ningen_mame"
+   ],
+   "files": [
+    "ningen_mame_late_h3_v2.safetensors"
+   ],
+   "size_mb": 296,
+   "updated": "2026-11-14"
+  },
+  {
+   "id": "hf:siraxe/H3_Image_experiments",
+   "source": "huggingface",
+   "name": "H3_Image_experiments",
+   "author": "siraxe",
+   "url": "https://huggingface.co/siraxe/H3_Image_experiments",
+   "base": "image",
+   "kind": "tool",
+   "tasks": [
+    "image"
+   ],
+   "downloads": 1222,
+   "downloads_month": 1222,
+   "likes": 17,
+   "license": "",
+   "tags": [
+    "minimax-h3 image",
+    "training-adapter",
+    "image-to-image",
+    "en"
+   ],
+   "triggers": [],
+   "files": [
+    "h3i_fusion_lineart_v0.1.safetensors",
+    "h3i_fusion_v0.1.safetensors",
+    "h3i_fusion_v0.2.safetensors",
+    "h3i_fusion_v0.3.safetensors",
+    "h3i_test_selfie_1112_ep7_0.3383.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-27"
+  },
+  {
+   "id": "hf:Kevin67456/minimax-h3-image-pdmd-2step",
+   "source": "huggingface",
+   "name": "minimax-h3-image-pdmd-2step",
+   "author": "Kevin67456",
+   "url": "https://huggingface.co/Kevin67456/minimax-h3-image-pdmd-2step",
+   "base": "image",
+   "kind": "speed",
+   "tasks": [
+    "image"
+   ],
+   "downloads": 1192,
+   "downloads_month": 1192,
+   "likes": 6,
+   "license": "apache-2.0",
+   "tags": [
+    "diffusers",
+    "safetensors",
+    "text-to-image",
+    "image-generation",
+    "few-step",
+    "distilled",
+    "2-step",
+    "pdmd"
+   ],
+   "triggers": [],
+   "files": [
+    "lora_model_0.safetensors",
+    "minimax_h3_image_pdmd_2step_bf16.safetensors",
+    "minimax_h3_pdmd_2nfe_comfyui.safetensors",
+    "transformer/diffusion_pytorch_model-00001-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00002-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00003-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00004-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00005-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00006-of-00007.safetensors",
+    "transformer/diffusion_pytorch_model-00007-of-00007.safetensors"
+   ],
+   "size_mb": null,
+   "updated": "2026-11-18"
+  }
+ ]
+}

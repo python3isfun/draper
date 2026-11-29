@@ -19,6 +19,7 @@
       <a href="#" data-mode="drama" class="active" aria-current="page">Drama</a>
       <a href="#lib=characters" data-mode="chars">Characters</a>
       <a href="#lib=sets" data-mode="sets">Sets</a>
+      <a href="#loras" data-mode="loras">LoRAs</a>
     </nav>
     <div class="topbar-meta" id="meta">…</div>
   </header>
@@ -175,6 +176,25 @@
         </section>
       </div>
 
+      <!-- The LoRA catalog (loras.js, docs/h3-loras.md): its filters. -->
+      <div id="loras-side" class="sidebar-pane" hidden>
+        <section class="card">
+          <h2>LoRAs</h2>
+          <p class="hint">Popular community LoRAs for the H3 video and image models, most
+            downloaded first. A reference: the servers take one LoRA setting for everyone,
+            outside a job.</p>
+          <input type="search" id="lora-q" placeholder="Filter by name, author or tag" aria-label="Filter by name, author or tag">
+          <select id="lora-base" aria-label="Model">
+            <option value="">Video and image</option>
+            <option value="video">Video (H3)</option>
+            <option value="image">Image (H3-Image)</option>
+          </select>
+          <select id="lora-kind" aria-label="Kind"><option value="">Every kind</option></select>
+          <label class="hint"><input type="checkbox" id="lora-ref2va"> Made for reference-to-video</label>
+          <label class="hint"><input type="checkbox" id="lora-tested"> Run on our server</label>
+        </section>
+      </div>
+
       <div id="face-side" class="sidebar-pane" hidden>
         <section class="card">
           <h2>Face Lab</h2>
@@ -213,6 +233,7 @@
   <script src="episode.js"></script>
   <script src="update.js"></script>
   <script src="library.js"></script>
+  <script src="loras.js"></script>
   <script src="bench.js"></script>
 </body>
 </html>

@@ -223,6 +223,15 @@ async function route() {
     await libRoute(params.get("lib"));
     return;
   }
+  if (params.has("loras")) {
+    // The LoRA catalog (loras.js).
+    clearTimeout(state.pollTimer);
+    stopActivity();
+    stopExp();
+    stopFace();
+    await lorasRoute();
+    return;
+  }
   if (params.has("exp") || params.has("face")) {
     clearTimeout(state.pollTimer);
     stopActivity();

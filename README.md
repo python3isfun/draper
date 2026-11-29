@@ -1022,6 +1022,16 @@ A study is an Experiment session of kind `face`: `POST /v1/experiments {"kind": 
 `POST /v1/experiments/{id}/tests` (`prompt`, `draws` or `seeds`, `size`, `restrictive`);
 `GET /v1/experiments?kind=face` lists studies.
 
+### LoRAs: a catalog of community add-ons
+
+The **LoRAs** section (`#loras`, `GET /v1/loras`) lists the popular community LoRAs for the
+H3 video and image models, most downloaded first, with filters for the model, the kind
+(speed, look, motion, ...) and those made for reference-to-video. A hand-written notes file
+adds the file and settings to use and what a run on our own server showed. It is a
+reference: draper does not load a LoRA, because the servers take one LoRA setting for
+everyone, outside a job. `python -m drama_agent.loras refresh` re-reads the listings from
+Hugging Face and Civitai. See [docs/h3-loras.md](docs/h3-loras.md).
+
 ### Storage
 
 The server stores everything in SQLite by default, at `data/drama.db` relative to the

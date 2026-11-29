@@ -59,6 +59,7 @@ from . import experiments as experiments_routes
 from . import image_ids as image_ids_routes
 from . import jobs as jobs_routes
 from . import library as library_api
+from . import loras as loras_routes
 from . import packages as packages_routes
 from . import shot_frames as keyframe_api
 from .schemas import (
@@ -266,6 +267,8 @@ def create_app(
     jobs_routes.register(app, ctx)
 
     library_api.register(app, repo=repo, media=media)
+
+    loras_routes.register(app)
 
     keyframe_api.register(
         app,

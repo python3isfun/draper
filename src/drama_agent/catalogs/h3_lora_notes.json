@@ -1,0 +1,99 @@
+{
+ "_about": "Hand-written notes on MiniMax-H3 LoRAs, keyed by catalog id (loras.py). Only what a model card, the server's own documentation or our own test states. A listing named here is always fetched, even when it is outside the top lists.",
+ "hf:lightx2v/Minimax-h3-Turbo": {
+  "kind": "speed",
+  "tasks": [
+   "ref2va",
+   "fl2va",
+   "t2va"
+  ],
+  "note": "Few-step distillation. Separate files for first-frame (fl2v) and reference (ref2v) requests: use a ref2v file on a ref2va server. The author's spec table lists shifts 6 / 3 for the 768p first-frame files; the ref2v 768p files are not in that table, and we ran them with the same shifts.",
+  "recipes": [
+   {
+    "file": "minimax_h3_ref2v_turbo_8step_v1.1_768p_bf16.safetensors",
+    "task": "ref2va",
+    "steps": 9,
+    "flow_shift": 6,
+    "audio_flow_shift": 3,
+    "strength": 1.0,
+    "alpha": 8,
+    "source": "The file's metadata (alpha 8, rank 128); shifts as the author's 768p first-frame files; our test."
+   },
+   {
+    "file": "minimax_h3_fl2v_turbo_8step_v1.2_768p_bf16.safetensors",
+    "task": "fl2va",
+    "steps": 9,
+    "flow_shift": 6,
+    "audio_flow_shift": 3,
+    "strength": 1.0,
+    "alpha": 8,
+    "source": "The author's spec table (8 evaluations, shifts 6 / 3). Not run by us."
+   }
+  ],
+  "tested": {
+   "on": "2026-11-29",
+   "file": "minimax_h3_ref2v_turbo_8step_v1.1_768p_bf16.safetensors",
+   "summary": "One 4 s shot at 512x896 on our Ref2VA server, set with /v1/set_lora in dynamic mode. 84 s against 418 s at the server's default 50 steps, but draper already renders at 14 steps (about 128 s for this shot), so the real gain is about a third. The spoken line and the lead's face matched the 50-step clip; the second cut was staged differently. Not compared with a plain 8-step render. Setting it takes 40 to 110 s and fills each GPU to 77-79 GB of 81.5 until the first render ends; later renders peak at 48.6 GB. Full-size 768x1344 not run.",
+   "baseline_s": 418,
+   "lora_s": 84,
+   "peak_gb": 48.6,
+   "baseline_peak_gb": 43.0
+  }
+ },
+ "hf:larryvrh/MiniMax-H3-Turbo-Lora": {
+  "kind": "speed",
+  "tasks": [
+   "fl2va",
+   "t2va"
+  ],
+  "note": "The speed LoRA the server's own documentation recommends for first-frame requests. Trained for first-frame requests; no reference-to-video file.",
+  "recipes": [
+   {
+    "file": "minimax_h3_turbo_v4_step600_ema.safetensors",
+    "task": "fl2va",
+    "steps": 9,
+    "strength": 1.0,
+    "source": "SGLang's MiniMax-H3 cookbook, LoRA recipes. Not run by us."
+   }
+  ]
+ },
+ "hf:fal/MiniMax-H3-Realism-People-LoRA": {
+  "kind": "look",
+  "tasks": [
+   "ref2va",
+   "fl2va",
+   "t2va"
+  ],
+  "note": "Natural skin and faces. Keeps the normal 50-step schedule. The trigger word goes in the prompt.",
+  "recipes": [
+   {
+    "file": "h3-realism-people-t2v-i2v-r2v.safetensors",
+    "task": "ref2va",
+    "strength": 0.7,
+    "trigger": "r34l1sm",
+    "source": "SGLang's MiniMax-H3 cookbook, LoRA recipes (written for first-frame requests; the file name covers reference requests). Not run by us."
+   }
+  ]
+ },
+ "hf:akhaliq/minimax-h3-image-pdmd-2step": {
+  "kind": "speed",
+  "tasks": [
+   "image"
+  ],
+  "note": "Two-step distillation for the still-image model (six steps without it). A speed gain for keyframes, not a quality gain.",
+  "recipes": [
+   {
+    "file": "",
+    "task": "image",
+    "steps": 2,
+    "flow_shift": 12,
+    "strength": 1.0,
+    "source": "The model card (2 steps, shift 12, strength 1.0, no CFG). Not run by us."
+   }
+  ]
+ },
+ "civitai:2890588": {
+  "kind": "look",
+  "note": "A cinematic look: light, color depth, depth of field, skin texture. Trained for the video model. Not run by us."
+ }
+}
