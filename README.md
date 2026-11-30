@@ -1028,7 +1028,7 @@ The **LoRAs** section (`#loras`) compares what each LoRA of a shortlist does to 
 own shots: the same prompt, pictures and seed, rendered without a LoRA and with each, side
 by side, with the render time and memory each cost. **Choose** picks the one new clips are
 rendered with: the choice is recorded on each clip and rides with its job, when the video
-route offers that LoRA by name (MCPHub's does not yet). Below the comparison is a catalog of
+route offers that LoRA by name (MCPHub's offers the gallery's four). Below the comparison is a catalog of
 the popular community LoRAs for the H3 video and image models, most downloaded first, with
 filters and our notes on running them. Samples are rendered on the video server directly
 and brought in with `python -m drama_agent.lora_gallery import <folder>`;

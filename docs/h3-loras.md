@@ -45,9 +45,9 @@ steps and shifts in place of the usual ones and its trigger word first in the pr
 
 **A LoRA can be chosen only when the video route offers it by name** (`loras` in the route's
 `GET /models` entry). A route that doesn't know the field would drop it and render without
-the LoRA at the LoRA's few steps, so draper checks first and refuses. **MCPHub's route does
-not offer any today**, so on the live app every sample shows "Not offered by the video route
-yet"; see [What it takes to use one](#what-it-takes-to-use-one).
+the LoRA at the LoRA's few steps, so draper checks first and refuses. MCPHub's route offers
+`turbo8`, `turbo4`, `realism` and `closeup` (since 2026-11-29); see
+[What it takes to use one](#what-it-takes-to-use-one).
 
 ## The catalog: two files
 
@@ -167,12 +167,13 @@ A chosen LoRA reaches the server in three steps, and each is built:
 | Step | Where | State |
 | --- | --- | --- |
 | The clip's job carries `loras: [{name, scale}]` with the sample's steps, shifts and trigger word | draper (`videogen.VideoLora`) | in place |
-| The name is checked against the offered list and mapped to a file | MCPHub (amber, `H100_VIDEO_LORAS`; `loras` in `GET /models`) | written and tested on branch `feat/gpu-video-loras`; **not deployed** |
+| The name is checked against the offered list and mapped to a file | MCPHub (amber, `H100_VIDEO_LORAS`; `loras` in `GET /models`) | deployed 2026-11-29 |
 | The file is applied to that job only | the video server (`diffusers_kwargs.lora`) | **live**, as a hand patch on the running server; not yet in an image |
 
-Until MCPHub's change is deployed, its `/models` lists no LoRAs and every sample still shows
-"Not offered by the video route yet". The gallery's keys (`turbo8`, `turbo4`, `realism`,
-`closeup`) are the names MCPHub will offer.
+The gallery's keys (`turbo8`, `turbo4`, `realism`, `closeup`) are the names MCPHub offers.
+Checked end to end on 2026-11-29: draper's client rendered the gallery's shot through MCPHub
+with `turbo4`, with `realism` and then with no LoRA, and each clip was byte-identical to the
+one rendered on the server directly.
 
 ### The ones we ran
 
