@@ -32,6 +32,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, Field
 
+from .. import lora_gallery
 from ..design.prompts import plan_images
 from ..llm import GenerationRequest
 from ..media import MediaPart, MediaStore
@@ -882,7 +883,8 @@ class EpisodeRunner:
             seed = next_seeds(mine, 1)[0]
         clip = ShotClip(package_id=pkg.package_id, revision_id=pkg.revision_id,
                         shot_id=shot.shot_id, run_id=run_id, fast=fast, seed=seed,
-                        check_speech=check, steps=steps)  # fmt: skip
+                        check_speech=check, steps=steps,
+                        lora=lora_gallery.selected(self.media.root))  # fmt: skip
         self.repo.save_shot_clip(clip)
         task = asyncio.create_task(self._render(clip.clip_id))
         self._renders[clip.clip_id] = task
@@ -942,6 +944,11 @@ class EpisodeRunner:
             clip.task_id = task_id
             repo.save_shot_clip(clip)
 
+        lora = None
+        if clip.lora:
+            lora = lora_gallery.video_lora(self.media.root, clip.lora)
+            if lora is None:
+                raise RuntimeError(f"the LoRA {clip.lora} is no longer in the gallery")
         result = await self.video.generate(
             inputs.prompt,
             inputs.duration_s,
@@ -951,6 +958,8 @@ class EpisodeRunner:
             clip.seed,
             clip.steps,
             on_submit=submitted,
+            # Only when there is one: a client written before LoRAs takes no such argument.
+            **({"lora": lora} if lora else {}),
         )
         rel = f"clips/{pkg.package_id}/{clip.clip_id}.mp4"
         poster = f"clips/{pkg.package_id}/{clip.clip_id}.jpg"

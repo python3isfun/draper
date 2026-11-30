@@ -8,8 +8,8 @@ Two files in `catalogs/`:
 - `h3_lora_notes.json`: what we know beyond the listing, written by hand: which file and
   settings to use for which task, and what a test on our own server showed.
 
-The catalog is a reference. Draper does not load a LoRA: the video and image servers take
-one server-wide setting, outside a job (docs/h3-loras.md).
+The catalog says which LoRAs exist. The gallery (lora_gallery.py) shows what a shortlist of
+them does to one of our own shots, and holds the one chosen for new clips.
 """
 
 from __future__ import annotations

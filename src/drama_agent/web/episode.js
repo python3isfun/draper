@@ -382,7 +382,7 @@ function speechChip(c) {
 
 function renderTake(pkg, run, row, c, usedId) {
   const url = `/v1/drama-packages/${encodeURIComponent(pkg.package_id)}/clips/${encodeURIComponent(row.shot_id)}`;
-  const who = `seed ${c.seed ?? "?"} · ${c.fast ? "fast" : "full"}${c.steps ? ` · ${c.steps} steps` : ""}`;
+  const who = `seed ${c.seed ?? "?"} · ${c.fast ? "fast" : "full"}${c.lora ? ` · LoRA ${c.lora}` : c.steps ? ` · ${c.steps} steps` : ""}`;
   const del = h("button", { type: "button", class: "btn ghost small", title: "Delete this take", onclick: (e) => epAction(clipUrl(c.clip_id).replace(/\/content$/, ""), e.currentTarget, undefined, "DELETE") }, "Delete");
   if (c.state === "rendering") {
     const queued = c.status === "pending" && c.ahead > 0;

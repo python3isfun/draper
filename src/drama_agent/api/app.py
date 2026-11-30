@@ -268,7 +268,7 @@ def create_app(
 
     library_api.register(app, repo=repo, media=media)
 
-    loras_routes.register(app)
+    loras_routes.register(app, ctx)
 
     keyframe_api.register(
         app,

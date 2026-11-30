@@ -1022,15 +1022,19 @@ A study is an Experiment session of kind `face`: `POST /v1/experiments {"kind": 
 `POST /v1/experiments/{id}/tests` (`prompt`, `draws` or `seeds`, `size`, `restrictive`);
 `GET /v1/experiments?kind=face` lists studies.
 
-### LoRAs: a catalog of community add-ons
+### LoRAs: compare and choose
 
-The **LoRAs** section (`#loras`, `GET /v1/loras`) lists the popular community LoRAs for the
-H3 video and image models, most downloaded first, with filters for the model, the kind
-(speed, look, motion, ...) and those made for reference-to-video. A hand-written notes file
-adds the file and settings to use and what a run on our own server showed. It is a
-reference: draper does not load a LoRA, because the servers take one LoRA setting for
-everyone, outside a job. `python -m drama_agent.loras refresh` re-reads the listings from
-Hugging Face and Civitai. See [docs/h3-loras.md](docs/h3-loras.md).
+The **LoRAs** section (`#loras`) compares what each LoRA of a shortlist does to one of our
+own shots: the same prompt, pictures and seed, rendered without a LoRA and with each, side
+by side, with the render time and memory each cost. **Choose** picks the one new clips are
+rendered with: the choice is recorded on each clip and rides with its job, when the video
+route offers that LoRA by name (MCPHub's does not yet). Below the comparison is a catalog of
+the popular community LoRAs for the H3 video and image models, most downloaded first, with
+filters and our notes on running them. Samples are rendered on the video server directly
+and brought in with `python -m drama_agent.lora_gallery import <folder>`;
+`python -m drama_agent.loras refresh` re-reads the listings from Hugging Face and Civitai.
+See [docs/h3-loras.md](docs/h3-loras.md), including why switching LoRAs can break the video
+server and how to switch safely.
 
 ### Storage
 

@@ -76,6 +76,9 @@ class ShotClip(BaseModel):
     fast: bool = False  # low resolution, keyframes + faces only as references, to render faster
     seed: int | None = None  # the render's seed; another seed is another take of the shot
     steps: int | None = None  # sampling steps asked of the model (None: its default)
+    # The LoRA it is rendered with, by its gallery key (lora_gallery.py): the one chosen
+    # when the clip was queued. Its own steps replace `steps`.
+    lora: str | None = None
     run_id: str | None = None  # the episode run that rendered it, if one did
     error: str | None = None
     created_at: datetime = Field(default_factory=utcnow)  # queued
@@ -251,7 +254,7 @@ def clip_view(clip: ShotClip | None, state: str) -> dict[str, Any]:
         out |= clip.model_dump(mode="json", include={
             "clip_id", "status", "duration_s", "ratio", "model", "error", "created_at",
             "started_at", "finished_at", "run_id", "fast", "seed", "bytes", "width", "height",
-            "media_s", "check", "check_error", "accepted", "steps"})  # fmt: skip
+            "media_s", "check", "check_error", "accepted", "steps", "lora"})  # fmt: skip
         out["render_s"] = clip.render_s
         out["queue_s"] = clip.queue_s
         out["has_file"] = bool(clip.file)

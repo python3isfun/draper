@@ -52,6 +52,20 @@ class VideoReference:
 
 
 @dataclass
+class VideoLora:
+    """A LoRA a clip is rendered with (lora_gallery.py). `name` is what the route calls it:
+    the file lives on the video server, and the route offers it or doesn't. Its own steps
+    and shifts replace the client's: a few-step LoRA is trained for a schedule."""
+
+    name: str
+    strength: float = 1.0
+    steps: int | None = None
+    flow_shift: float | None = None
+    audio_flow_shift: float | None = None
+    trigger: str = ""  # goes first in the prompt
+
+
+@dataclass
 class VideoResult:
     data: bytes
     content_type: str = "video/mp4"
@@ -74,11 +88,16 @@ class VideoClient(Protocol):
         seed: int | None = None,
         steps: int | None = None,
         on_submit: Callable[[str], None] | None = None,
+        lora: VideoLora | None = None,
     ) -> VideoResult: ...
 
     async def cancel(self, task_id: str) -> bool:
         """Drop a job the service is still running (after a restart orphaned it): True when
         the service dropped it."""
+        ...
+
+    async def offered_loras(self) -> list[str] | None:
+        """The LoRAs the route can render with, by name (None: any name)."""
         ...
 
 
@@ -161,6 +180,7 @@ class MiniMaxVideoClient:
         seed: int | None = None,
         steps: int | None = None,
         on_submit: Callable[[str], None] | None = None,
+        lora: VideoLora | None = None,
     ) -> VideoResult:
         if len(references) > MAX_VIDEO_REFERENCES:
             raise VideoGenError(f"at most {MAX_VIDEO_REFERENCES} reference pictures")
@@ -168,7 +188,11 @@ class MiniMaxVideoClient:
             raise VideoGenError(f"the prompt is over {MAX_PROMPT_CHARS} characters")
         if not references:
             raise VideoGenError("a clip needs at least one reference picture")
+        if lora is not None:
+            await self._check_lora(lora)
         body = self.body(prompt, duration_s, ratio, references, short_edge, seed, steps)
+        if lora is not None:
+            body = self.with_lora(body, lora)
         task_id = await self._create(body)
         if on_submit is not None:  # the caller keeps the id: a restart can still cancel it
             on_submit(task_id)
@@ -177,6 +201,20 @@ class MiniMaxVideoClient:
 
     async def cancel(self, task_id: str) -> bool:
         return False  # MiniMax's API documents no cancel
+
+    async def offered_loras(self) -> list[str] | None:
+        """The LoRAs this route can render with, by name."""
+        return []  # MiniMax's API documents none
+
+    async def _check_lora(self, lora: VideoLora) -> None:
+        """A route that doesn't know a LoRA drops the field and renders without it, at the
+        LoRA's few steps: refuse here instead."""
+        offered = await self.offered_loras()
+        if offered is not None and lora.name not in offered:
+            raise VideoGenError(f"the video route does not offer the LoRA {lora.name!r}")
+
+    def with_lora(self, body: dict, lora: VideoLora) -> dict:
+        return body
 
     async def _create(self, body: dict) -> str:
         last = ""
@@ -293,6 +331,34 @@ class MCPHubVideoClient(MiniMaxVideoClient):
             "conditions": conditions,
         }
 
+    async def offered_loras(self) -> list[str] | None:
+        """What GET /models lists for this model under `loras` (a route without LoRA
+        support lists none). Asked each time: a render is minutes, the listing is not."""
+        try:
+            resp = await self._http.get("/api/v3/gpu-videos/models")
+        except httpx.TransportError as exc:
+            raise VideoGenError(f"could not ask the video route for its LoRAs: {exc!r}") from exc
+        if resp.status_code != 200:
+            raise VideoGenError(
+                f"could not ask the video route for its LoRAs: HTTP {resp.status_code}"
+            )
+        for m in resp.json().get("models", []):
+            if m.get("name") == self.model_id:
+                return [str(x) for x in m.get("loras") or []]
+        return []
+
+    def with_lora(self, body: dict, lora: VideoLora) -> dict:
+        out = {**body, "loras": [{"name": lora.name, "scale": lora.strength}]}
+        if lora.steps is not None:
+            out["num_inference_steps"] = lora.steps
+        if lora.flow_shift is not None:
+            out["flow_shift"] = lora.flow_shift
+        if lora.audio_flow_shift is not None:
+            out["audio_flow_shift"] = lora.audio_flow_shift
+        if lora.trigger:
+            out["prompt"] = f"{lora.trigger}, {body['prompt']}"
+        return out
+
     async def cancel(self, task_id: str) -> bool:
         """DELETE the job: MCPHub counts a job in flight until it ends, so a job a restart
         stopped waiting on would block the key's quota for as long as it runs."""
@@ -391,10 +457,14 @@ class FixtureVideoClient:
         self.model_id = model_id
         self.calls: list[dict] = []
         self.cancelled: list[str] = []
+        self.loras: list[str] | None = None  # the LoRAs it offers (None: any name)
 
     async def cancel(self, task_id: str) -> bool:
         self.cancelled.append(task_id)
         return True
+
+    async def offered_loras(self) -> list[str] | None:
+        return self.loras
 
     async def generate(
         self,
@@ -406,12 +476,16 @@ class FixtureVideoClient:
         seed: int | None = None,
         steps: int | None = None,
         on_submit: Callable[[str], None] | None = None,
+        lora: VideoLora | None = None,
     ) -> VideoResult:
         self.calls.append({"prompt": prompt, "duration_s": duration_s, "ratio": ratio,
                            "references": [r.name for r in references],
-                           "short_edge": short_edge, "seed": seed, "steps": steps})  # fmt: skip
+                           "short_edge": short_edge, "seed": seed, "steps": steps,
+                           **({"lora": lora.name} if lora else {})})  # fmt: skip
         if on_submit is not None:
             on_submit(f"fixture-{len(self.calls)}")
+        if lora is not None and self.loras is not None and lora.name not in self.loras:
+            raise VideoGenError(f"the video route does not offer the LoRA {lora.name!r}")
         if not references:
             raise VideoGenError("a clip needs at least one reference picture")
         if not ffmpeg_available():

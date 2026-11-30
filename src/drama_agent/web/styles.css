@@ -1058,3 +1058,14 @@ label.update-step-head { cursor: pointer; margin: 0; }
 .lora-recipes code, .lora-tested code, .lora-files { word-break: break-all; }
 .lora-tested { border-left: 3px solid var(--ok); padding-left: 8px; margin: 6px 0; }
 .lora-trigger { display: inline-block; margin: 0 4px 2px 0; max-width: 240px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+.lora-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; margin-top: 10px; }
+.lora-card { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); display: flex; flex-direction: column; }
+.lora-card.selected { border-color: var(--ok); box-shadow: 0 0 0 1px var(--ok); }
+.lora-clip { aspect-ratio: 9 / 16; background: #000; }
+.lora-clip video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.lora-clip-none { height: 100%; display: flex; align-items: center; justify-content: center; color: #999; font-size: 12px; }
+.lora-card-body { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
+.lora-card-body .hint { margin: 0; }
+.lora-card-body .btn, .lora-card-body .chip { align-self: flex-start; margin-top: 6px; }
+.lora-card-name { font-weight: 600; word-break: break-word; }
+.lora-card-error { color: var(--bad); }

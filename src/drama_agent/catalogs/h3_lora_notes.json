@@ -31,13 +31,13 @@
    }
   ],
   "tested": {
-   "on": "2026-11-29",
+   "on": "2026-11-30",
    "file": "minimax_h3_ref2v_turbo_8step_v1.1_768p_bf16.safetensors",
-   "summary": "One 4 s shot at 512x896 on our Ref2VA server, set with /v1/set_lora in dynamic mode. 84 s against 418 s at the server's default 50 steps, but draper already renders at 14 steps (about 128 s for this shot), so the real gain is about a third. The spoken line and the lead's face matched the 50-step clip; the second cut was staged differently. Not compared with a plain 8-step render. Setting it takes 40 to 110 s and fills each GPU to 77-79 GB of 81.5 until the first render ends; later renders peak at 48.6 GB. Full-size 768x1344 not run.",
-   "baseline_s": 418,
-   "lora_s": 84,
-   "peak_gb": 48.6,
-   "baseline_peak_gb": 43.0
+   "summary": "One 4 s shot at 512x896 on our Ref2VA server, set with /v1/set_lora in dynamic mode. The 8-step ref2v file: 86 s against 120 s at draper's 14 steps (418 s at the server's default 50). The 4-step ref2v file (steps 5, same shifts): 48 s. Both hold the lead's face, the room and the staging, and repeat byte for byte. Not compared with plain 8- or 4-step renders. Setting one takes 25 to 40 s (about 2 minutes for the first after a server start) and fills each GPU to 76-79 GB of 81.5 until the next render ends; later renders peak at about 49 GB. Load every LoRA under one nickname: each new nickname stays on the GPUs, and when set_lora runs out of memory the server cannot render until restarted (docs/h3-loras.md). Full-size 768x1344 not run.",
+   "baseline_s": 120,
+   "lora_s": 86,
+   "peak_gb": 49.0,
+   "baseline_peak_gb": 41.6
   }
  },
  "hf:larryvrh/MiniMax-H3-Turbo-Lora": {
@@ -71,9 +71,18 @@
     "task": "ref2va",
     "strength": 0.7,
     "trigger": "r34l1sm",
-    "source": "SGLang's MiniMax-H3 cookbook, LoRA recipes (written for first-frame requests; the file name covers reference requests). Not run by us."
+    "source": "SGLang's MiniMax-H3 cookbook, LoRA recipes (written for first-frame requests; the file name covers reference requests). We ran it at strength 1.0, not 0.7."
    }
-  ]
+  ],
+  "tested": {
+   "on": "2026-11-30",
+   "file": "h3-realism-people-t2v-i2v-r2v.safetensors",
+   "summary": "One 4 s shot at 512x896 on our Ref2VA server, reference-to-video, 14 steps, strength 1.0, trigger first in the prompt. 124 s against 120 s without it; 44.5 GB at peak against 41.6. The face, room and staging held; the first cut was framed tighter. Strength 0.7 not tried.",
+   "baseline_s": 120,
+   "lora_s": 124,
+   "peak_gb": 44.5,
+   "baseline_peak_gb": 41.6
+  }
  },
  "hf:akhaliq/minimax-h3-image-pdmd-2step": {
   "kind": "speed",
